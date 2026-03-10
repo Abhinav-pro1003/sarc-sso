@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [centralised_backend, PMP]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r sarc-sso/requirements.txt
+
+      - name: Migrate
+        run: |
+          cd sarc-sso/${{ matrix.service }}
+          python manage.py migrate
+
+      - name: Test
+        run: |
+          cd sarc-sso/${{ matrix.service }}
+          python manage.py test
+
+      - name: Check
+        run: |
+          cd sarc-sso/${{ matrix.service }}
+          python manage.py check
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: sarc-sso/frontend/package.json
+
+      - name: Build frontend
+        run: |
+          cd sarc-sso/frontend
+          npm install
+          npm run build

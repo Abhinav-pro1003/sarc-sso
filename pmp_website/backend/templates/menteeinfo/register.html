@@ -1,0 +1,1561 @@
+<!-- MultiStep Form -->
+{% load static %}
+
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placement Mentoring Program | SARC</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+  <link type='text/css' rel="stylesheet" href="{% static 'menteeinfo/random.css' %}">
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="{% static 'menteeinfo/regform.js' %}"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+ 
+    <meta name="keywords" content="SARC, Student Alumni Relations Cell, SARC-IITB, sarc, sarc-iitb, sarc iitb, SARC iitb, SARC IITB, SARC IITB Coordie, HTML, CSS, javascript">
+    <link rel="shortcut icon" href="{% static 'img/logo1.png' %}" sizes="16x16" type="image/png">
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script type="text/javascript">
+    function CheckDegree(val) {
+      var element = document.getElementById('degree_other');
+      if (val == 'other')
+        element.style.display = 'inline-block';
+      else
+        element.style.display = 'none';
+    }
+
+    function CheckDept(val)  {
+      var element = document.getElementById('dept_other');
+      if (val == 'Other')
+        element.style.display = 'inline-block';
+      else
+        element.style.display = 'none';
+    }
+
+  </script>
+    
+</head>
+
+
+<style>
+
+  body {
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: 14px;
+    background: #cfba8a !important;
+}
+.clearfix:after {
+    content: "";
+    display: block;
+    clear: both;
+    visibility: hidden;
+    height: 0;
+}
+.form_wrapper {
+    background: #fff;
+    width: 800px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 25px;
+    margin: 4% auto 4%;
+    position: relative;
+    /* z-index: -1; */
+    border-top: 10px solid #624F48;
+    -webkit-box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    -moz-box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    -webkit-transform-origin: 50% 0%;
+    transform-origin: 50% 0%;
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+    -webkit-transition: none;
+    transition: none;
+    -webkit-animation: expand 0.8s 0.6s ease-out forwards;
+    animation: expand 0.8s 0.6s ease-out forwards;
+    opacity: 0;
+}
+.form_wrapper h2 {
+    font-size: 1.5em;
+    line-height: 1.5em;
+    margin: 0;
+}
+.form_wrapper .title_container {
+    text-align: center;
+    padding-bottom: 15px;
+}
+.form_wrapper h3 {
+    font-size: 1.1em;
+    font-weight: normal;
+    line-height: 1.5em;
+    margin: 0;
+}
+.form_wrapper label {
+    font-size: 12px;
+}
+.form_wrapper .row {
+    margin: 10px -15px;
+}
+.form_wrapper .row > div {
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+.form_wrapper .col_half {
+    width: 50%;
+    float: left;
+}
+
+.form_wrapper .input_field {
+    position: relative;
+    margin-bottom: 20px;
+    -webkit-animation: bounce 0.6s ease-out;
+    animation: bounce 0.6s ease-out;
+}
+
+.form_wrapper .input_field > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #333;
+    height: 100%;
+    border-right: 1px solid #ccc;
+    text-align: center;
+    width: 30px;
+}
+.form_wrapper .input_field > span > i {
+    padding-top: 10px;
+}
+.form_wrapper .textarea_field > span > i {
+    padding-top: 10px;
+}
+.form_wrapper input[type="text"], .form_wrapper input[type="email"], .form_wrapper input[type="password"], .form_wrapper input[type="number"] {
+    width: 100%;
+    padding: 8px 10px 9px 10px;
+    height: 35px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    outline: none;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -ms-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+}
+.form_wrapper input[type="text"]:hover, .form_wrapper input[type="email"]:hover, .form_wrapper input[type="password"], .form_wrapper input[type="number"]:hover {
+    background: #fafafa;
+}
+.form_wrapper input[type="text"]:focus, .form_wrapper input[type="email"]:focus, .form_wrapper input[type="password"], .form_wrapper input[type="number"]:focus {
+    -webkit-box-shadow: 0 0 2px 1px rgba(255, 169, 0, 0.5);
+    -moz-box-shadow: 0 0 2px 1px rgba(255, 169, 0, 0.5);
+    box-shadow: 0 0 2px 1px rgba(255, 169, 0, 0.5);
+    border: 1px solid orange;
+    background: #fafafa;
+}
+.form_wrapper input[type="submit"] {
+    background: #624F48;
+    height: 35px;
+    line-height: 35px;
+    width: 100%;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: #fff;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -ms-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+}
+.form_wrapper input[type="submit"]:hover {
+  opacity: 0.8;
+}
+.form_wrapper input[type="submit"]:focus {
+    background: orange;
+}
+/* .form_wrapper input[type="checkbox"], .form_wrapper input[type="radio"] {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 15px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 15px;
+} */
+.form_container .row .col_half.last {
+    border-left: 1px solid #ccc;
+}
+.checkbox_option label {
+    margin-right: 1em;
+    position: relative;
+}
+.checkbox_option label:before {
+    content: "";
+    display: inline-block;
+    width: 1.3em;
+    height: 1.3em;
+    margin-right: 0.5em;
+    vertical-align: -2px;
+    border: 2px solid #ccc;
+    padding: 0.12em;
+    background-color: transparent;
+    background-clip: content-box;
+    transition: all 0.2s ease;
+}
+.checkbox_option label:after {
+    border-right: 2px solid #000;
+    border-top: 2px solid #000;
+    content: "";
+    height: 20px;
+    left: 2px;
+    position: absolute;
+    top: 7px;
+    transform: scaleX(-1) rotate(135deg);
+    transform-origin: left top;
+    width: 7px;
+    display: none;
+}
+.checkbox_option input:hover + label:before {
+    border-color: #000;
+}
+.checkbox_option input:checked + label:before {
+    border-color: #000;
+}
+.checkbox_option input:checked + label:after {
+    -moz-animation: check 0.8s ease 0s running;
+    -webkit-animation: check 0.8s ease 0s running;
+    animation: check 0.8s ease 0s running;
+    display: block;
+    width: 7px;
+    height: 20px;
+    border-color: #000;
+}
+.radio_option label {
+    margin-right: 1em;
+}
+.radio_option label:before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.5em;
+    border-radius: 100%;
+    vertical-align: -3px;
+    border: 2px solid #ccc;
+    padding: 0.15em;
+    background-color: transparent;
+    background-clip: content-box;
+    transition: all 0.2s ease;
+}
+.radio_option input:hover + label:before {
+    border-color: #000;
+}
+.radio_option input:checked + label:before {
+    background-color: #000;
+    border-color: #000;
+}
+.select_option {
+    position: relative;
+    width: 100%;
+}
+.select_option select {
+    display: inline-block;
+    width: 100%;
+    height: 35px;
+    padding: 0px 15px;
+    cursor: pointer;
+    color: #7b7b7b;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    background: #fff;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: all 0.2s ease;
+}
+.select_option select::-ms-expand {
+    display: none;
+}
+.select_option select:hover, .select_option select:focus {
+    color: #000;
+    background: #fafafa;
+    border-color: #000;
+    outline: none;
+}
+.select_arrow {
+    position: absolute;
+    top: calc(50% - 4px);
+    right: 15px;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    border-width: 8px 5px 0 5px;
+    border-style: solid;
+    border-color: #7b7b7b transparent transparent transparent;
+}
+.select_option select:hover + .select_arrow, .select_option select:focus + .select_arrow {
+    border-top-color: #000;
+}
+.credit {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 15px;
+    color: orange;
+}
+.credit a {
+    color: orange;
+}
+@-webkit-keyframes check {
+    0% {
+        height: 0;
+        width: 0;
+   }
+    25% {
+        height: 0;
+        width: 7px;
+   }
+    50% {
+        height: 20px;
+        width: 7px;
+   }
+}
+@keyframes check {
+    0% {
+        height: 0;
+        width: 0;
+   }
+    25% {
+        height: 0;
+        width: 7px;
+   }
+    50% {
+        height: 20px;
+        width: 7px;
+   }
+}
+@-webkit-keyframes expand {
+    0% {
+        -webkit-transform: scale3d(1, 0, 1);
+        opacity: 0;
+   }
+    25% {
+        -webkit-transform: scale3d(1, 1.2, 1);
+   }
+    50% {
+        -webkit-transform: scale3d(1, 0.85, 1);
+   }
+    75% {
+        -webkit-transform: scale3d(1, 1.05, 1);
+   }
+    100% {
+        -webkit-transform: scale3d(1, 1, 1);
+        opacity: 1;
+   }
+}
+@keyframes expand {
+    0% {
+        -webkit-transform: scale3d(1, 0, 1);
+        transform: scale3d(1, 0, 1);
+        opacity: 0;
+   }
+    25% {
+        -webkit-transform: scale3d(1, 1.2, 1);
+        transform: scale3d(1, 1.2, 1);
+   }
+    50% {
+        -webkit-transform: scale3d(1, 0.85, 1);
+        transform: scale3d(1, 0.85, 1);
+   }
+    75% {
+        -webkit-transform: scale3d(1, 1.05, 1);
+        transform: scale3d(1, 1.05, 1);
+   }
+    100% {
+        -webkit-transform: scale3d(1, 1, 1);
+        transform: scale3d(1, 1, 1);
+        opacity: 1;
+   }
+}
+@-webkit-keyframes bounce {
+    0% {
+        -webkit-transform: translate3d(0, -25px, 0);
+        opacity: 0;
+   }
+    25% {
+        -webkit-transform: translate3d(0, 10px, 0);
+   }
+    50% {
+        -webkit-transform: translate3d(0, -6px, 0);
+   }
+    75% {
+        -webkit-transform: translate3d(0, 2px, 0);
+   }
+    100% {
+        -webkit-transform: translate3d(0, 0, 0);
+        opacity: 1;
+   }
+}
+@keyframes bounce {
+    0% {
+        -webkit-transform: translate3d(0, -25px, 0);
+        transform: translate3d(0, -25px, 0);
+        opacity: 0;
+   }
+    25% {
+        -webkit-transform: translate3d(0, 10px, 0);
+        transform: translate3d(0, 10px, 0);
+   }
+    50% {
+        -webkit-transform: translate3d(0, -6px, 0);
+        transform: translate3d(0, -6px, 0);
+   }
+    75% {
+        -webkit-transform: translate3d(0, 2px, 0);
+        transform: translate3d(0, 2px, 0);
+   }
+    100% {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+   }
+}
+@media (max-width: 600px) {
+    .form_wrapper .col_half {
+        width: 100%;
+        float: none;
+   }
+    .bottom_row .col_half {
+        width: 50%;
+        float: left;
+   }
+    .form_container .row .col_half.last {
+        border-left: none;
+   }
+    .remember_me {
+        padding-bottom: 20px;
+   }
+}
+
+/* body{
+  margin: 0;
+  padding: 0;
+  background-color: #0e6cc4;
+  overflow-x:hidden;
+  overflow-y:hidden;
+} */
+
+/*waves****************************/
+
+
+.box {
+  position: fixed;
+  top: 0;
+  transform: rotate(80deg);
+  left: 0;
+}
+
+.wave {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: .4;
+  position: absolute;
+  top: 3%;
+  left: 10%;
+  background: #0af;
+  width: 1500px;
+  height: 1300px;
+  margin-left: -150px;
+  margin-top: -250px;
+  transform-origin: 50% 48%;
+  border-radius: 43%;
+  animation: drift 7000ms infinite linear;
+}
+
+.wave.-three {
+  animation: drift 7500ms infinite linear;
+  position: fixed;
+  background-color: #77daff;
+}
+
+.wave.-two {
+  animation: drift 3000ms infinite linear;
+  opacity: .1;
+  background: black;
+  position: fixed;
+}
+
+.box:after {
+  content: '';
+  display: block;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 11;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes drift {
+  from { transform: rotate(0deg); }
+  from { transform: rotate(360deg); }
+}
+
+/*LOADING SPACE*/
+
+.contain {
+  animation-delay: 4s;
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-flow: row nowrap;
+  flex-flow: row nowrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+
+  background: #389583;
+  /* background: -webkit-linear-gradient(#25a7d7, #2962FF);
+  background: linear-gradient(#25a7d7, #25a7d7); */
+}
+
+.icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 5px;
+}
+
+/*Animation*/
+.icon:nth-child(2) img {-webkit-animation-delay: 0.2s;animation-delay: 0.2s}
+.icon:nth-child(3) img {-webkit-animation-delay: 0.3s;animation-delay: 0.3s}
+.icon:nth-child(4) img {-webkit-animation-delay: 0.4s;animation-delay: 0.4s}
+
+.icon img {
+  -webkit-animation: anim 2s ease infinite;
+  animation: anim 2s ease infinite;
+  -webkit-transform: scale(0,0) rotateZ(180deg);
+  transform: scale(0,0) rotateZ(180deg);
+}
+
+@-webkit-keyframes anim{
+  0% {
+    -webkit-transform: scale(0,0) rotateZ(-90deg);
+    transform: scale(0,0) rotateZ(-90deg);opacity:0
+  }
+  30% {
+    -webkit-transform: scale(1,1) rotateZ(0deg);
+    transform: scale(1,1) rotateZ(0deg);opacity:1
+  }
+  50% {
+    -webkit-transform: scale(1,1) rotateZ(0deg);
+    transform: scale(1,1) rotateZ(0deg);opacity:1
+  }
+  80% {
+    -webkit-transform: scale(0,0) rotateZ(90deg);
+    transform: scale(0,0) rotateZ(90deg);opacity:0
+  }
+}
+
+@keyframes anim{
+  0% {
+    -webkit-transform: scale(0,0) rotateZ(-90deg);
+    transform: scale(0,0) rotateZ(-90deg);opacity:0
+  }
+  30% {
+    -webkit-transform: scale(1,1) rotateZ(0deg);transform: scale(1,1) rotateZ(0deg);opacity:1
+  }
+  50% {
+    -webkit-transform: scale(1,1) rotateZ(0deg);
+    transform: scale(1,1) rotateZ(0deg);opacity:1
+  }
+  80% {
+    -webkit-transform: scale(0,0) rotateZ(90deg);
+    transform: scale(0,0) rotateZ(90deg);opacity:0
+  }
+}
+
+.button:hover {
+    box-shadow: 2px gray;
+  }
+
+  .form-check-label{
+    padding: 5px;
+    font-size: 14px;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lato', sans-serif;
+    /* font-family: 'Oswald', sans-serif; */
+  }
+  .wrapper{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    /*background: linear-gradient(-135deg, #c850c0, #4158d0);*/
+    /* background: linear-gradient(375deg, #1cc7d0, #2ede98); */
+   /* background: linear-gradient(-45deg, #e3eefe 0%, #efddfb 100%);*/
+    /* clip-path: circle(25px at calc(0% + 45px) 45px); */
+    background: transparent;
+    clip-path: circle(25px at calc(100% - 45px) 45px);
+    transition: all 0.3s ease-in-out;
+    z-index:1;
+  }
+  #active:checked ~ .wrapper{
+    clip-path: circle(75%);
+    background-color: #cfba8a;
+  }
+
+  .menu-btn{
+    position: absolute;
+    z-index: 2;
+    right: 20px;
+    /* left: 20px; */
+    top: 20px;
+    height: 50px;
+    width: 50px;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #fff;
+    cursor: pointer;
+    /*background: linear-gradient(-135deg, #c850c0, #4158d0);*/
+    /* background: linear-gradient(375deg, #1cc7d0, #2ede98); */
+   /* background: linear-gradient(-45deg, #e3eefe 0%, #efddfb 100%); */
+    background: #624F48;
+    transition: all 0.3s ease-in-out;
+  }
+  #active:checked ~ .menu-btn{
+    color: #fff;
+  }
+  #active:checked ~ .menu-btn i:before{
+    content: "\f00d";
+  }
+  .wrapper ul{
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    list-style: none;
+    text-align: center;
+  }
+  .wrapper li{
+    margin: 1% 0;
+  }
+  .wrapper ul li a{
+    color: none;
+    text-decoration: none;
+    font-size: 200%;
+    font-weight: 5%;
+    padding: 5px 10%;
+    color: #fff;
+    border-radius: 50px;
+    background: #000;
+    position: relative;
+    line-height: 50px;
+    transition: all 0.3s ease;
+  }
+  .wrapper ul li a:after{
+    position: absolute;
+    content: "";
+    background: #fff;
+     background: linear-gradient(#14ffe9, #ffeb3b, #ff00e0);
+    /*background: linear-gradient(375deg, #1cc7d0, #2ede98);*/
+    width: 104%;
+    height: 110%;
+    left: -2%;
+    top: -5%; /* if the font is 'Oswald'*/
+    border-radius: 50px;
+    transform: scaleY(0);
+    z-index: -1;
+    animation: rotate 1.5s linear infinite;
+    transition: transform 0.3s ease;
+  }
+  .wrapper ul li a:hover:after{
+    transform: scaleY(1);
+  }
+  .wrapper ul li a:hover{
+    color: #fff;
+  }
+  /* input[type="checkbox"]{
+    display: none;
+  } */
+  .content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    color: #202020;
+  }
+  .content .title{
+    font-size: 40px;
+    font-weight: 700;
+  }
+  .content p{
+    font-size: 35px;
+    font-weight: 600;
+  }
+  
+  @keyframes rotate {
+    0%{
+      filter: hue-rotate(0deg);
+    }
+    100%{
+      filter: hue-rotate(360deg);
+    }
+  }
+  
+
+:root {
+    --switches-bg-color: #624F48;
+    --switches-label-color: white ;
+    --switch-bg-color: white;
+    --switch-text-color: #624F48 ;
+}
+
+
+.switches-container {
+    width: 100%;
+    position: relative;
+    display: flex;
+    padding: 0;
+    position: relative;
+    background: var(--switches-bg-color);
+    line-height: 3rem;
+    border-radius: 3rem;
+    margin-bottom: 20px;
+}
+
+.switches-container input {
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+}
+
+.switches-container label {
+    width: 50%;
+    padding: 0;
+    margin: 0 !important;
+    {% comment %} margin: 0; {% endcomment %}
+    font-size: 100%;
+    text-align: center;
+    cursor: pointer;
+    color: var(--switches-label-color);
+}
+
+/* switch highlighters wrapper (sliding left / right) 
+    - need wrapper to enable the even margins around the highlight box
+*/
+.switch-wrapper {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    padding: 0.15rem;
+    z-index: 3;
+    transition: transform .5s cubic-bezier(.77, 0, .175, 1);
+    /* transition: transform 1s; */
+}
+
+/* switch box highlighter */
+.switch {
+    border-radius: 3rem;
+    background: var(--switch-bg-color);
+    height: 100%;
+}
+
+/* switch box labels
+    - default setup
+    - toggle afterwards based on radio:checked status 
+*/
+.switch div {
+    font-size: 100%;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    display: block;
+    color: var(--switch-text-color) ;
+    transition: opacity .2s cubic-bezier(.77, 0, .175, 1) .125s;
+    will-change: opacity;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* slide the switch box from right to left */
+.switches-container input:nth-of-type(1):checked~.switch-wrapper {
+    transform: translateX(0%);
+}
+
+/* slide the switch box from left to right */
+.switches-container input:nth-of-type(2):checked~.switch-wrapper {
+    transform: translateX(100%);
+}
+
+/* toggle the switch box labels - first checkbox:checked - show first switch div */
+.switches-container input:nth-of-type(1):checked~.switch-wrapper .switch div:nth-of-type(1) {
+    opacity: 1;
+}
+
+/* toggle the switch box labels - second checkbox:checked - show second switch div */
+.switches-container input:nth-of-type(2):checked~.switch-wrapper .switch div:nth-of-type(2) {
+    opacity: 1;
+}
+  .navbar-nav .nav-item .nav-link {
+    padding: 0.6em 1em!important;
+    font-size: 120%;
+    font-weight: bold;
+    color: rgb(17, 211, 17);
+    letter-spacing: 1px;
+    font-family: 'Gothic A1', sans-serif;
+}
+.btn-outline-light{
+  border-radius: 50%;
+  width : 40px;
+}
+</style>
+
+<body>
+  <div class="container-fluid px-0">
+
+    <header style="color: white;">PLACEMENT MENTORING PROGRAM</header>
+
+  </div>
+  <div class="container" id="t01">
+    <div class="row justify-content-center">
+      <div class="col-11 text-center p-0 mt-3 mb-2">
+        <div class="card px-0 pt-4 pb-0 mt-3 mb-3" id="t01">
+          <h2 id="heading" style="color: white !important;">MENTEE REGISTRATION FORM</h2>
+          <form id="msform" action="regcom/" method="POST"> {% csrf_token %}
+            <!-- progressbar -->
+            <ul id="progressbar" style="color: #cfba8a" !important;>
+              <li class="active" id="account" style="color: #cfba8a" !important;><strong>Personal Details</strong></li>
+              <li id="personal"><strong>Choose your Mentors</strong></li>
+              <li id="confirm"><strong>Finish</strong></li>
+            </ul>
+            <!-- fieldsets -->
+            <fieldset style="background-color: #222629;">
+              <div class="form-card" id="t01">
+                <div class="row">
+                 
+                </div> <label class="fieldlabels">Name</label> <input type="text" name="full_name"
+                  placeholder="Full Name" id="name" />
+                <label class="fieldlabels">Roll No</label> <input type="text" name="roll_no" placeholder="180010000"
+                  id="roll_no" class="form-control" />
+                <label class="fieldlabels">Department</label>
+                <select class="form-select my-3" aria-label="Department" name='department' id='department'> 
+                  <optgroup style="font-family: 'helvetica','Times New Roman';">
+                  <option value="" select-disabled="true"> --Branch-- </option>
+                    {% for key, value in options.BRANCH_CHOICES %}
+                      <option value={{key}}>{{value}}</option>
+                    {% endfor %}
+                  </optgroup>
+                </select>
+                 <!-- <input type="text" class="form-control" id="dept_other" name="dept_other"
+                    placeholder="Department (in case of others)" style='display: none;'> -->
+
+                <div>
+                  <label class="fieldlabels">Degree</label>
+                  <select class="form-select my-3" aria-label="Degree" name='degree' id='degree'>
+                    <option value="" select-disabled="true"> --Degree-- </option>
+                    {% for key, value in options.DEGREE_CHOICES %}
+                      <option value={{key}}>{{value}}</option>
+                    {% endfor %}
+                  </select>
+                  <!-- <input type="text" class="form-control" id="degree_other" name="degree_other"
+                    placeholder="Degree (in case of others)" style='display: none;'> -->
+                </div>
+
+                <label class="fieldlabels">Contact Number</label>
+                <input type="text" class="form-control" id="contact" name="contact" placeholder="Contact Number"
+                  >
+
+                <label class="fieldlabels">Email </label>
+                <input type="text" name="email_id" placeholder="Personal Gmail Id" id="email_id" />
+                <label class="fieldlabels">Statement of Purpose</label>
+                <textarea id="t04" name="SOP" rows="10" placeholder="Statement of Purpose"></textarea>
+                <label class="fieldlabels">Suggestions</label>
+                <textarea id="suggestion" name="suggestion" rows="10" placeholder="Suggestions"></textarea>
+                <div id="t09">
+                  <ul style='color:white;'>
+                    <li>I will maintain constant contact with the mentor throughout the duration of the
+                      program.</li>
+                    <li>I will provide appropriate feedback to SARC team at timely intervals (through
+                      feedback form).</li>
+                    <li>I understand that having been allotted a mentor, it is my responsibility to utilize the
+                      program.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <input type="button" name="next" class="next action-button" value="Next" style="color:white; border-radius: 15px; width: 20%;" id="next_button" />
+
+            </fieldset>
+
+
+
+
+            
+            <fieldset style="background-color: #222629;">
+              <div class="form-card" id="t01">
+                <div class="row">
+                </div> <br><br>
+
+
+
+            <div class="switches-container">
+              <input type="radio" id="placement" name="placementOrGrad" value="placement" checked="checked" />
+              <input type="radio" id="grad" name="placementOrGrad" value="gradmentoring" />
+              <label for="placement">Placement</label>
+              <label for="grad">Grad Mentoring</label>
+              <div class="switch-wrapper">
+                <div class="switch">
+                  <div style="font-size: 100%;">Placement</div>
+                  <div style="font-size: 100%;">Grad Mentoring</div>
+                </div>
+              </div>
+            </div>
+
+
+                <div id="placementDiv" class="bs-example">
+
+
+                  <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                      <a class="nav-link active" aria-current="core" href="#core" data-toggle="tab">CORE</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#consult" data-toggle="tab">CONSULT</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#analytics" data-toggle="tab">ANALYTICS</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#finance" data-toggle="tab">FINANCE</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#software" data-toggle="tab">IT/SOFTWARE</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#fmcg" data-toggle="tab">FMCG</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#pm" data-toggle="tab">Product Management</a>
+                    </li>
+                  </ul>
+
+                  <div class="tab-content">
+                    <div class="tab-pane fade show active" id="core">
+                      <div class="row" id="t05">
+                        {% for mentor in placementMentorsCore %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                -
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}
+                                </h6>
+                                  
+                                <h5 class="card-title">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <h6 style="color: #cfba8a;" class="card-text company"> {%if mentor.company_name != "NA" %}
+                                  @ {{mentor.company_name}}
+                                  {%else%}
+                                  {%endif%}</h6>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}
+                                </p>
+
+                                  <p class="card-text company"> {%if mentor.branch_subdivision != "NA"%}
+                                    Specialization: {{mentor.branch_subdivision}}
+                                    {%else%}
+                                    {%endif%}
+
+                                  </p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                       
+                      </div>
+                    </div>
+
+
+                    <div class="tab-pane fade" id="consult">
+                      <div class="row" id="t05">
+                        {% for mentor in placementMentorsConsult %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                -
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}</h4>
+                                <h5 class="card-title">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <h6 style="color: #cfba8a;" class="card-text company"> @ {%if mentor.company_name != "NA" %}
+                                  {{mentor.company_name}}
+                                  {%else%}
+                                  {%endif%}</h6>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                     
+                      </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="analytics">
+                      <div class="row" id="t05">
+                        {% for mentor in placementMentorsAnalytics %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                -
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}</h4>
+                                <h5 class="card-title">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <h6 style="color: #cfba8a;" class="card-text company"> @ {%if mentor.company_name != "NA" %}
+                                  {{mentor.company_name}}
+                                  {%else%}
+                                  {%endif%}</h6>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                     
+                      </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="finance">
+                      <div class="row" id="t05">
+                        {% for mentor in placementMentorsFinance %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                -
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}</h4>
+                                <h5 class="card-title">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <h6 style="color: #cfba8a;" class="card-text company"> @ {%if mentor.company_name != "NA" %}
+                                  {{mentor.company_name}}
+                                  {%else%}
+                                  {%endif%}</h6>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                
+                      </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="software">
+                      <div class="row" id="t05">
+                        {% for mentor in placementMentorsCS %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                -
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}</h4>
+                                <h5 class="card-title">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <h6 style="color: #cfba8a;" class="card-text company"> @ {%if mentor.company_name != "NA" %}
+                                  {{mentor.company_name}}
+                                  {%else%}
+                                  {%endif%}</h6>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                  
+                      </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="fmcg">
+                      <div class="row" id="t05">
+                        {% for mentor in placementMentorsFmcg %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                -
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}</h4>
+                                <h5 class="card-title">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <h6 style="color: #cfba8a;" class="card-text company"> @ {%if mentor.company_name != "NA" %}
+                                  {{mentor.company_name}}
+                                  {%else%}
+                                  {%endif%}</h6>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                    
+                      </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pm">
+                      <div class="row" id="t05">
+                        {% for mentor in placementMentorsManagement %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                -
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}</h4>
+                                <h5 class="card-title">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <h6 style="color: #cfba8a;" class="card-text company"> @ {%if mentor.company_name != "NA" %}
+                                  {{mentor.company_name}}
+                                  {%else%}
+                                  {%endif%}</h6>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+
+
+
+                  </div>
+                </div>
+
+
+
+
+                <div style="display: none;" id="gradMentoring" class="bs-example">
+
+
+                  <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                      <a class="nav-link active" aria-current="core" href="#GradCore" data-toggle="tab">CORE</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#GradPm" data-toggle="tab">Management</a>
+                    </li>
+                  </ul>
+
+                  <div class="tab-content">
+                    <div class="tab-pane fade show active" id="GradCore">
+                      <div class="row" id="t05">
+                        {% for mentor in gradMentorsCore %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}
+                                </h6>
+                                  <h5 class="card-title">{%if mentor.university_name != "NA" %}
+                                    {{mentor.university_name}}
+                                    {%else%}
+                                    {%endif%}
+                                </h5>
+                                <p class="card-text company">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                {%endif%}
+                                </p>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                  {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                       
+                      </div>
+                    </div>
+
+
+                    <div class="tab-pane fade" id="GradPm">
+                      <div class="row" id="t05">
+                        {% for mentor in gradMentorsManagement %}
+                        <div class="col-sm-3" id="mentors">
+                          <div class="card text-white bg-dark mb-3" style="max-width: 18rem;" id="t06">
+                            <div class="card-header">Mentor id: {{mentor.id}}</div>
+                            <div class="card-body" style="height: 367.2px;">
+                              <h6 class="degree" style="color: #cfba8a;">
+                                {%for key, value in options.DEGREE_CHOICES%}
+                                {%if key == mentor.degree%}
+                                {%if key != "other_degree" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.degree_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%}
+                                {%for key, value in options.BRANCH_CHOICES%}
+                                {%if key == mentor.department%}
+                                {%if key != "other" %}
+                                  {{value}}
+                                {%else%}
+                                  {{mentor.department_other}}
+                                {%endif%}
+                                {%else%}
+                                {%endif%}
+                                {%endfor%} -
+                                {%if mentor.graduation_year != "NA" %}
+                                  {{mentor.graduation_year}}
+                                  {%else%}
+                                  {%endif%}</h4>
+                                <h5 class="card-title">{%if mentor.university_name != "NA" %}
+                                  {{mentor.university_name}}
+                                  {%else%}
+                                  {%endif%}
+                                </h5>
+                                <p class="card-text company">{%if mentor.designation != "NA" %}
+                                  {{mentor.designation}}
+                                  {%else%}
+                                {%endif%}
+                                </p>
+                                <p class="card-text">{%if mentor.experience != "NA" %}
+                                  Experience: {{mentor.experience}}
+                                  {%else%}
+                                {%endif%}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <label class="fieldlabels">First Preference: </label>
+                <input type="text" name="preference_1" placeholder="First Preference Mentor's id" required>
+                <label class="fieldlabels">Second Preference: </label>
+                <input type="text" name="preference_2" placeholder="Second Preference Mentor's id" required>
+                <label class="fieldlabels">Third Preference: </label>
+                <input type="text" name="preference_3" placeholder="Third Preference Mentor's id" required>
+                <label class="fieldlabels">Fourth Preference: </label>
+                <input type="text" name="preference_4" placeholder="Fourth Preference Mentor's id" required>
+                <label class="fieldlabels">Fifth Preference: </label>
+                <input type="text" name="preference_5" placeholder="Fifth Preference Mentor's id" required>
+
+              </div> 
+              <input style="color: white; border-radius: 15px; width: 22%;" type="button" name="previous" class="previous action-button-previous" value="Previous"/>
+              <button style="color: white; border-radius: 15px; width: 22%;" type="submit" name="next" class="next action-button" value="Next">Submit</button> 
+
+              <!-- <input type="button" name="previous" class="previous action-button-previous" value="Previous" /> -->
+            </fieldset>
+          </form>
+
+
+          <!-- <fieldset>
+                            <div class="form-card" id="t01">
+                                <div class="row">
+                                    <div class="col-7">
+                                        <h2 class="fs-title">Finish:</h2>
+                                    </div>
+                                    <div class="col-5">
+                                        <h2 class="steps">Step 3 - 3</h2>
+                                    </div>
+                                </div> <br><br>
+                                <h2 class="purple-text text-center"><strong>SUCCESS !</strong></h2> <br>
+                                <div class="row justify-content-center">
+                                    <div class="col-3"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDbya8UGy8MoCuSu8G24QLzfqxDm_xplQVekJIms0ikiz3NLi6KEsx4RInxNPrDCYOaiM&usqp=CAU" class="fit-image"> </div>
+                                </div> <br><br>
+                                <div class="row justify-content-center">
+                                    <div class="col-7 text-center">
+                                        <h5 class="purple-text text-center">You Have Successfully Signed Up</h5>
+                                    </div>
+                                </div>
+                            </div>
+            </fieldset> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+
+    $(document).ready(function () {
+
+      var placementDiv = document.getElementById('placementDiv');
+      var gradDiv = document.getElementById('gradMentoring');
+
+      $('input[name="placementOrGrad"]').change(function() {
+
+        console.log($(this).val());
+        if ($(this).val() === 'placement') {
+          console.log("coming in placement")
+          placementDiv.style.display = 'block';
+          gradDiv.style.display = 'none';
+        } else {
+          placementDiv.style.display = 'none';
+          gradDiv.style.display = 'block';
+        }
+      });
+    });
+
+  </script>
+</body>
+
+</html>

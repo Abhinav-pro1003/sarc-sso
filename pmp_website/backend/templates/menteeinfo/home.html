@@ -1,0 +1,2162 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous"> {% endcomment %}
+    <link rel="icon" href="{% static 'img/favIcon.png' %}" sizes="16x16" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link type='text/css' rel="stylesheet" href="{% static 'StyleSheet/home.css' %}">
+    <script  src='../static/javascript/index.js'></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.bundle.min.js">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+    <script type="text/javascript">
+        if (screen.width <= 699) {
+        document.location = "/phonehome";
+    }
+    </script> 
+    <script>
+        const explaination1 = document.getElementsByClassName('explaination1')[0]
+            const explaination2 = document.getElementsByClassName('explaination2')[0]
+            const explaination3 = document.getElementsByClassName('explaination3')[0]
+            const explaination4 = document.getElementsByClassName('explaination4')[0]
+
+            function mouseOver1() {
+                explaination1.classList.remove('hide');
+                explaination1.classList.add('show');              
+            }
+
+            function mouseOut1() {
+                explaination1.classList.remove('show');
+                explaination1.classList.add('hide');
+            }
+
+            function mouseOver2() {
+                explaination2.classList.add('show');
+                explaination2.classList.remove('hide');
+            }
+
+            function mouseOut2() {
+                explaination2.classList.remove('show');
+                explaination2.classList.add('hide');
+            }
+            function mouseOver3() {
+                explaination3.classList.add('show');
+                explaination3.classList.remove('hide');
+            }
+
+            function mouseOut3() {
+                explaination3.classList.remove('show');
+                explaination3.classList.add('hide');
+            }
+            function mouseOver4() {
+                explaination4.classList.add('show');
+                explaination4.classList.remove('hide');
+            }
+            function mouseOut4() {
+                explaination4.classList.remove('show');
+                explaination4.classList.add('hide');
+            }
+    </script>
+    <title>PMP | SARC | IIT Bombay</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+        
+        /* ::-webkit-scrollbar{
+            width:1vw;
+            
+        }
+        ::-webkit-scrollbar-thumb{
+            background:linear-gradient(transparent, #9af729);
+            border-radius: 0.5vw;
+        } */
+        
+        /* ::-webkit-scrollbar-thumb:hover{
+            background:linear-gradient(transparent, #222629);
+        } */
+        
+        body {
+            margin: 0px;
+            padding: 0px;
+            background: #cfba8a;
+            overflow-x: hidden;
+            font-family: 'Poppins';
+        }
+        
+        
+        
+        
+        .register {
+            display: grid;
+            place-items: center;
+            height: 10vh;
+            width: 12rem;
+            background: #624F48
+        
+            ;
+            color: #222629;
+            font-size: 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .register:hover {
+            background: #624F48
+        
+            ;
+            color: #222629;
+        }
+        
+        .toggle-button {
+            position: absolute;
+            top: 0.75rem;
+            right: 1rem;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 5vh;
+            width: 5vw;
+        }
+        
+        .toggle-button .bar {
+            height: 0.8vh;
+            width: 100%;
+            background-color: #222629;
+            border-radius: 10px;
+        }
+        
+        .pmp {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            margin-bottom: 5%;
+            left: 0px;
+            top: 20vh;
+            text-align: center;
+        }
+        .pmp h1{
+            color: black !important;
+        }
+        
+        .pmp h2{
+            font-size: 250%;
+            text-align: center !important;
+            margin-top: 3%;
+            
+        }
+        
+        .bttn {
+            background-color: black;
+            border-top: 6px solid #624F48;
+            border-radius: 0;
+            align-self: center;
+            padding: 20px 30px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.1s ease-in-out 0.1s;
+            color: #fff;
+        }
+        
+        .bttn:hover {
+            background: #624F48;
+            color: #fff;
+        }
+        
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1px 50px;
+            box-shadow: 0 1px 5px 1px rgba(0, 0, 0, 0.2);
+            width: 100vw;
+            position: fixed;
+            background-color:#624F48
+        
+            ;
+            transition: all 0.5s ease-in-out;
+            z-index: 200;
+        }
+        
+        .logo h1 {
+            cursor: pointer;
+        }
+        
+        .nav__links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav__link {
+            margin: 0 10px;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 100px;
+            transition: all 0.5s ease-in-out;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .nav__link.active,
+        .nav__link:hover {
+            background-color: black;
+            color: white;
+        }
+        
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section:nth-child(odd) {
+            background-color: rgb(235, 235, 235);
+        }
+        
+        /* media query for vertical navigationbar */
+        
+        @media (min-width : 800px) {
+            .pmp h1 {
+                color: black;
+                font-family: 'Poppins';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 96px;
+                line-height: 100px;
+                align-items: center;
+                text-align: center;
+            }
+        
+            /* .register{
+                margin-left:1rem;
+            } */
+        
+            .flexcontainer {
+                height: 100vh;
+                width: 100vw;
+                display: flex;
+                flex-direction: row-reverse;
+                justify-content: space-between;
+            }
+        
+            /* .secondFlexBox{
+            display : flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+        } */
+            .logo img {
+                height: 10vh;
+                width: 15vw;
+                margin-left: 0.8rem;
+            }
+        
+            .logo1 {
+                display: none;
+            }
+        
+            .navigationbar {
+                height: 100vh;
+                width: 20vw;
+                background: #87C240;
+            }
+        
+            .navigationbar ul {
+                display: flex;
+                flex-direction: column;
+                margin: 0;
+                padding: 0;
+            }
+        
+            .navigationbar ul li {
+                list-style: none;
+            }
+        
+            .navigationbar li a {
+                text-decoration: none;
+                margin: auto;
+                display: block;
+                font-weight: bold;
+                color: #222629;
+                font-size: 1.7rem;
+            }
+        
+            .navigationbar li {
+                height: 20vh;
+                display: flex;
+                align-items: center
+            }
+        
+            .secondFlexBox div {
+                margin-left: 0.8rem;
+            }
+        
+            .navigationbar li:hover {
+                background-color: #222629;
+            }
+        
+            .navigationbar li:hover a {
+                color: white;
+            }
+        
+        }
+        
+        /* media query for horizontal navigationbar */
+        
+        @media (max-width : 800px) {
+        
+            h1 {
+                color: white;
+                font-weight: bold;
+                font-size: 8vw;
+            }
+        
+            .flexcontainer {
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+                overflow-x: hidden;
+            }
+        
+            .secondFlexBox {
+                margin-top: 30%;
+            }
+        
+            .logo1 img {
+                height: 8vh;
+                width: 12vw;
+                padding: 0.5rem;
+            }
+        
+            .logo {
+                display: none;
+            }
+        
+            .navigationbar {
+                display: flex;
+                justify-content: space-between;
+                background: #87C240;
+            }
+        
+            .navigationbar .navigation-links {
+                display: none;
+                flex-direction: column;
+            }
+        
+            .navigationbar li {
+                list-style: none;
+            }
+        
+            .navigationbar li a {
+                text-decoration: none;
+                display: block;
+                padding: 1rem;
+                font-weight: bold;
+                color: #222629;
+            }
+        
+            .toggle-button {
+                display: flex;
+            }
+        
+            .navigationbar {
+                display: flex;
+                flex-direction: column;
+            }
+        
+            .navigationbar ul {
+                width: 100%;
+                padding-left: 0%;
+            }
+        
+            .navigationbar .navigation-links.active {
+                display: flex;
+            }
+        
+            .navigationbar li:hover {
+                background-color: #222629;
+            }
+        
+            .navigationbar li:hover a {
+                color: white;
+            }
+        
+            .secondFlexBox {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+        
+        }
+        
+        
+        
+        
+        
+        /* Common to all sections */
+        
+        .section1 {
+            /* height: 100vh; */
+            /* width: 100vw; */
+        }
+        
+        .headBox {
+            /* position: relative; */
+            height: 10%;
+            /* top: 10%; */
+            text-align: center !important;
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 450%;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            /* left: 35%; */
+        }
+        
+        .headBox0 {
+            /* position: relative; */
+            height: 10%;
+            /* top: 30%; */
+            margin: 5%;
+            text-align: center !important;
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 450%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .headBox1 {
+            position: relative;
+            height: 10%;
+            margin-top: 5%;
+            text-align: center !important;
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 450%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .headBox2 {
+            position: relative;
+            height: 10%;
+            margin-top: 10%;
+            text-align: center !important;
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 450%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        
+        /* About section */
+        @media (min-width:801px) {
+            .section5 {
+                /* height: 100vh; */
+                width: 100vw;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+            }
+        
+            .about-info {
+                z-index: 5;
+                text-align: justify;
+                font-size: 1.9rem;
+                color: black;
+                margin: 3% 8% 8% 10%;
+            }
+        
+            .illustration {
+                /* position: relative; */
+                width: 80px;
+                height: 80px;
+                /* top: 142px; */
+                /* left: -10px; */
+                z-index: -1;
+            }
+        
+            .hexagons-div {
+                /* position: relative; */
+                margin-top: 4vh;
+                padding: 2vh;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+            }
+        
+            .hexagon {
+                width: 21vh;
+                height: 22vh;
+                background: #D5877D;
+                position: relative;
+                clip-path: polygon(0% 25%, 0% 75%, 50% 100%, 100% 75%, 100% 25%, 50% 0%);
+            }
+        
+            .hexagon-inner-div {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+            }
+        
+            .hexagon {
+                display: grid;
+                place-content: center;
+                color: #222629;
+                font-size: 2rem;
+                font-weight: bold;
+            }
+        }
+        
+        @media (max-width:800px) {
+            .hexagons-div {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        
+            .hexagon {
+                width: 21vh;
+                height: 22vh;
+                background: #87C240;
+                position: relative;
+                clip-path: polygon(0% 25%, 0% 75%, 50% 100%, 100% 75%, 100% 25%, 50% 0%);
+            }
+        
+            .hexagon {
+                display: grid;
+                place-content: center;
+                color: #222629;
+                font-size: 1.5rem;
+                font-weight: bold;
+            }
+        
+            .hexagon-inner-div {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+            }
+        
+            .about-info {
+                text-align: justify;
+                font-size: 1rem;
+                color: white;
+                margin: 5% 8% 0% 8%;
+            }
+        
+        }
+        
+        
+        
+        
+        
+        .mentees,
+        .mentors,
+        .departments {
+            color: black;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        /* Mentor section */
+        
+        .container {
+            margin-top: 15%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .row {
+            display: flex;
+            justify-content: center;
+            /* margin-bottom: -60px; */
+        }
+        
+        .circle {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background-color: #E7BEAE;;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            margin-right: 100px;
+            margin-left: 100px;
+        }
+        .circle p{
+            
+            text-align: center;
+            font-size: 20px;
+            padding: 10px;
+        }
+        .circle.center {
+            width: 400px;
+            height: 400px;
+            font-size: 48px;
+            margin-right: 60px;
+            position: relative;
+            top: -50px;
+        }
+        
+        .circle.invisible {
+            opacity: 0;
+            pointer-events: none;
+        }
+        @media(min-width:1200px) {
+            .section3 {
+                width: 100vw;
+                /* height: 100vh; */
+            }
+        
+            .roleimage {
+                position: relative;
+                top: 15vh;
+                left: 13vw;
+            }
+        
+            .two {
+                position: relative;
+                top: -70vh;
+                left: 50.5vw;
+                width: 37vw;
+                height: 12vw;
+            }
+        
+            .one {
+                position: relative;
+                top: -45vh;
+                left: 13vw;
+                width: 37vw;
+                height: 12vw;
+            }
+        
+            .three {
+                position: relative;
+                top: -60vh;
+                left: 13vw;
+                width: 37vw;
+                height: 12vw;
+            }
+        
+            .four {
+                position: relative;
+                top: -84vh;
+                left: 50.5vw;
+                width: 37vw;
+                height: 12vw;
+            }
+        
+            /* Start First Move  */
+        
+        
+            .role {
+                position: relative;
+                text-align: center;
+                top: 1.1vw;
+                color: black;
+                font-weight: bold;
+            }
+        
+        
+            /* End The Forth Move */
+        
+        
+        
+            .square1 {
+                position: absolute;
+                width: 133px;
+                height: 133px;
+                left: 495px;
+                top: 1444px;
+        
+                background: #224870;
+            }
+        
+            .square2 {
+                position: absolute;
+                width: 132px;
+                height: 133px;
+                left: 648px;
+                top: 1444px;
+        
+                background: #224870;
+            }
+        
+            .square3 {
+                position: absolute;
+                width: 133px;
+                height: 132px;
+                left: 495px;
+                top: 1597px;
+        
+                background: #224870;
+            }
+        
+            .square4 {
+                position: absolute;
+                width: 132px;
+                height: 132px;
+                left: 648px;
+                top: 1597px;
+        
+                background: #224870;
+            }
+        
+            .circle1 {
+                position: absolute;
+                width: 55px;
+                height: 55px;
+                left: 594px;
+                top: 1494.5px;
+                border-radius: 50%;
+                background: #224870;
+                z-index: -1;
+            }
+        
+            .circle2 {
+                position: absolute;
+                width: 55px;
+                height: 55px;
+                left: 687.89px;
+                top: 1542.5px;
+                border-radius: 50%;
+                background: #224870;
+                z-index: -1;
+            }
+        
+            .circle3 {
+                position: absolute;
+                width: 55px;
+                height: 55px;
+                left: 534px;
+                top: 1575.5px;
+                border-radius: 50%;
+                background: #224870;
+                z-index: -1;
+            }
+        
+            .circle4 {
+                position: absolute;
+                width: 55px;
+                height: 55px;
+                left: 627px;
+                top: 1626.5px;
+                border-radius: 50%;
+                background: #224870;
+                z-index: -1;
+            }
+        
+            .item {
+                width: 25vh;
+                height: 26vh;
+                background-color: #87C240;
+                clip-path: polygon(25% 100%, 75% 100%, 100% 50%, 75% 0%, 25% 0%, 0% 50%);
+                /* transform: rotate(90deg); */
+                /* width: 190px;
+            height: 195px;
+            background-color: #87C240;
+            clip-path: polygon(0% 25%, 0% 75%, 50% 100%, 100% 75% , 100% 25%, 50% 0%);
+            transform: rotate(90deg); */
+            }
+        
+            .heading {
+                display: grid;
+                place-content: center;
+                margin-top: 45%;
+                font-size: 1.2rem;
+                font-weight: bold;
+                z-index: 10;
+            }
+        
+            /* .heading1{
+            animation-name: heading;
+            animation-delay: 1s;
+            animation-duration: 2s;
+            animation-fill-mode: forwards;
+        } */
+            .explaination {
+                display: none;
+                place-content: center;
+                font-size: 1rem;
+                font-weight: bold;
+            }
+        
+            /* .explaination1{
+            animation-name: explaination;
+            animation-delay: 1s;
+            animation-duration: 2s;
+            animation-fill-mode: forwards;
+        } */
+        
+            .comb_1 {
+                display: grid;
+                justify-content: center;
+        
+            }
+        
+        
+            .comb1 {
+                animation-name: comb1;
+                animation-delay: 1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+            }
+        
+            .comb_2 {
+                display: grid;
+                justify-content: center;
+                /* grid-template-columns: 195px 195px; */
+                grid-template-columns: 26vh 26vh;
+            }
+        
+            .comb_3 {
+                display: grid;
+                justify-content: center;
+        
+            }
+        
+            .comb3 {
+                animation-name: comb3;
+                animation-delay: 1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+            }
+        
+        
+        
+            .left {
+                animation-name: leftHexa;
+                animation-delay: 1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+            }
+        
+            .right {
+                animation-name: rightHexa;
+                animation-delay: 1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+            }
+        
+            @keyframes leftHexa {
+                100% {
+                    margin: -85px 0 0 -42px;
+                }
+            }
+        
+            @keyframes rightHexa {
+                100% {
+                    margin: -85px 0 0 48px;
+                }
+            }
+        
+            @keyframes comb1 {
+                100% {
+                    margin: 80px 0 0 0;
+                }
+            }
+        
+            @keyframes comb3 {
+                100% {
+                    margin: -80px 0 0 0;
+                }
+            }
+        
+            /* for hovering */
+            .hide {
+                display: none;
+            }
+        
+            .show {
+                display: block;
+                color: white;
+                font-size: 1.5rem;
+                text-align: center;
+            }
+        
+            .content ul li {
+                text-decoration: none;
+                list-style: none;
+            }
+        
+        }
+        
+        
+        @media(max-width:1199px) {
+            .hide {
+                display: none;
+            }
+        
+            .section3 {
+                width: 100vw;
+                height: 100vh;
+            }
+        
+            .item {
+        
+                width: 28vh;
+                height: 28vh;
+                background-color: #87C240;
+                clip-path: polygon(25% 100%, 75% 100%, 100% 50%, 75% 0%, 25% 0%, 0% 50%);
+        
+            }
+        
+            .honey {
+                display: flex;
+                flex-direction: column;
+                /* align-items: center; */
+                justify-content: center;
+                margin-top: 5vh;
+            }
+        
+            /* .comb_2{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-evenly;
+            } */
+            .comb_2 {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+        
+            }
+        
+            .comb_1 {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+        
+            }
+        
+            .comb_3 {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        
+            .explaination {
+                color: white;
+                text-align: justify;
+            }
+        
+            .heading {
+                display: grid;
+                place-content: center;
+                margin-top: 50%;
+                font-size: 3vh;
+                font-weight: bold;
+            }
+        
+        }
+        
+        
+        /* FAQ section */
+        .ques {
+            font-size: 1.5rem;
+            color: #E7BEAE;
+        }
+        
+        .ans {
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        #faq {
+            margin-bottom: 1.5vh;
+        }
+        
+        .faq {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .faq>.container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 2rem;
+        
+        }
+        
+        .illustration1 {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            top: -42px;
+            left: -10px;
+            z-index: -1;
+        }
+        
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq {
+            background-color: #E7BEAE;;
+            border: 4px solid #D5877D;
+            margin: 20px 0;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s ease;
+            border-radius: 46px;
+        }
+        
+        .faq.active {
+            background-color: #D5877D;
+            
+        }
+        
+        .faq.active::before,
+        .faq.active::after {
+            content: '\f075';
+            font-family: 'Poppins';
+            color: #D5877D;
+            font-size: 7rem;
+            position: absolute;
+            opacity: 0.2;
+            top: 20px;
+            left: 20px;
+            z-index: 0;
+        }
+        
+        .faq.active::before {
+            color: transparent;
+            top: -10px;
+            left: -30px;
+            transform: rotateY(180deg);
+        }
+        
+        .faq-title {
+            margin: 0 35px 0 0;
+        }
+        
+        .faq-text {
+            display: none;
+            margin: 30px 0 0;
+            font-size: 18px;
+        }
+        
+        .faq.active .faq-text {
+            display: block;
+            font-size: 18px;
+        }
+        
+        .faq-toggle {
+            background-color: transparent;
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            padding: 0;
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 30px;
+            width: 30px;
+        }
+        
+        .faq-toggle:focus {
+            outline: 0;
+        }
+        
+        .faq-toggle #clear {
+            display: none;
+        }
+        
+        .faq.active .faq-toggle #clear {
+            color: #222;
+            display: block;
+        }
+        
+        .faq.active .faq-toggle #arrow {
+            display: none;
+        }
+        
+        /* testimonial secion */
+        
+        @media(min-width:801px) {
+            .section2 {
+                width: 100vw;
+                height: 200vh;
+            }
+        
+            .illustration2 {
+                position: relative;
+                width: 80px;
+                height: 80px;
+                top: -242px;
+                left: -10px;
+                z-index: -1;
+            }
+        
+            .illustration3 {
+                position: relative;
+                width: 80px;
+                height: 80px;
+                top: -202px;
+                left: -10px;
+                z-index: -1;
+            }
+        
+            .testimonials {
+                background: #D5877D;
+                border-radius: 10px;
+                text-align: center;
+                width: 95%;
+                max-width: 1000px;
+                padding: 2rem;
+                margin: 0.5rem auto;
+                height: 750px;
+                border-right: 8px solid #E7BEAE;
+                border-bottom: 8px solid #E7BEAE;
+            }
+        
+            .title {
+                font-size: 1.5rem;
+            }
+        
+            .description {
+                font-size: 0.95rem;
+                color: #333;
+            }
+        
+            .slider-container {
+                margin-top: 2rem;
+                margin: 2rem auto 0 auto;
+                position: relative;
+                overflow: hidden;
+                font-size: 16px;
+            }
+        
+            .slider {
+                display: flex;
+                flex: 0 2 1;
+                width: 300%;
+                /* Depends On slide-box Length * 100 */
+                transition: all 0.5s linear;
+            }
+        
+            .slide-box {
+                padding: 0 20px;
+                width: 70%;
+            }
+        
+            .slide-box .comment {
+                background-color: #E8E3E3;
+                margin-top: 3%;
+                border-radius: 30px;
+                color: black;
+                font-size: 18px;
+                padding: 1rem 1.5rem;
+                margin-bottom: 2rem;
+                letter-spacing: 0.4px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+                position: relative;
+                font-weight: 400;
+            }
+        
+            .slide-box .comment::before {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -10px;
+                height: 20px;
+                width: 20px;
+                background-color: #624F48;
+                transform: translateX(-50%) rotate(45deg);
+                box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.15);
+            }
+        
+            .slide-box img {
+                max-width: 210px;
+                border-radius: 50%;
+            }
+        
+            .slide-box .name {
+                font-size: 1.5rem;
+                color: white;
+            }
+        
+            .slide-box .job {
+                font-size: 0.8rem;
+                color: white;
+                font-weight: 400;
+            }
+        
+            .control-slider {
+                position: absolute;
+                z-index: 5;
+                top: 50%;
+                transform: translateY(-50%);
+                height: 30px;
+                width: 40px;
+                background-color: #D5877D;
+                line-height: 40px;
+                color: #333;
+            }
+        
+            .btn-left {
+                left: 10px;
+            }
+        
+            .btn-right {
+                right: 10px;
+            }
+        
+            @media screen and (max-width: 500px) {
+                .slide-box {
+                    padding: 0 55px;
+                }
+            }
+        
+            .testimonial_flex {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+            }
+        
+            .photo1,
+            .photo2,
+            .photo3,
+            .photo4,
+            .photo5 {
+                width: 20vw;
+                height: 30vh;
+                background: white;
+                display: flex;
+                font-size: 2.5vh;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+        
+            .testimonial1,
+            .testimonial2,
+            .testimonial3,
+            .testimonial4,
+            .testimonial5 {
+                width: 50vw;
+                height: 30vh;
+                background: #87C240;
+                font-size: 2vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 1vw 1vw;
+            }
+        
+            .name {
+                font-weight: bold;
+                font-size: 100px;
+            }
+        
+            .photo {
+                height: 7em;
+                width: 7em;
+                border-radius: 50%;
+                border: 2px solid #87C240;
+                border-radius: 50%;
+            }
+        
+            .container1,
+            .container2,
+            .container3,
+            .container4,
+            .container5 {
+                display: flex;
+                justify-content: space-between;
+        
+            }
+        
+            .testimonial_flex {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+        
+            .photo1-animation {
+                animation-name: photo1;
+                animation-delay: 0.1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+        
+            }
+        
+            .photo2-animation {
+                animation-name: photo2;
+                animation-delay: 0.1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+        
+            }
+        
+            .testimonial2-animation {
+                animation-name: testimonial2;
+                animation-delay: 0.1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+            }
+        
+            .testimonial1-animation {
+                animation-name: testimonial1;
+                animation-delay: 0.1s;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+            }
+        
+            @keyframes photo1 {
+                100% {
+                    margin: 0 0 0 15vw;
+                }
+            }
+        
+            @keyframes testimonial1 {
+                100% {
+                    margin: 0 15vw 0 0;
+                }
+            }
+        
+        
+            @keyframes photo2 {
+                100% {
+                    margin: 0 15vw 0 0;
+                }
+            }
+        
+            @keyframes testimonial2 {
+                100% {
+                    margin: 0 0 0 15vw;
+                }
+            }
+        }
+        
+        @media(max-width:800px) {
+            .section2 {
+                width: 100vw;
+            }
+        
+            .section2 {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-around;
+            }
+        
+            .container1,
+            .container3,
+            .container5 {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+        
+            }
+        
+            .container2,
+            .container4 {
+                display: flex;
+                flex-direction: column-reverse;
+                justify-content: space-evenly;
+                align-items: center;
+            }
+        
+            .photo1,
+            .photo2,
+            .photo3,
+            .photo4,
+            .photo5 {
+                height: 80vh;
+                width: 50vh;
+                display: flex;
+                font-size: 2.5vh;
+                color: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+        
+            .testimonial1,
+            .testimonial2,
+            .testimonial3,
+            .testimonial4,
+            .testimonial5 {
+                width: 80vw;
+                font-size: 2.5vh;
+                color: white;
+                text-align: justify;
+            }
+        
+            .photo {
+                height: 50vh;
+                width: 50vh;
+                border-radius: 50%;
+            }
+        
+        }
+        
+        
+        
+        
+        /* Contact section */
+        
+           .team-members {
+               display: flex;
+               justify-content: center;
+               
+           }
+        
+           .member {
+               text-align: center;
+           }
+        
+           .member-photo {
+               border-radius: 50%;
+               width: 250px;
+               height: 250px;
+               object-fit: cover;
+               margin-bottom: 10px;
+               margin-right: 100px;
+               margin-left: 100px;
+               margin-top: 10%;
+           }
+           .member-photo:hover {
+               box-shadow: 0 0 20px 15px #D5877D;
+           }
+        
+           .member-name {
+               margin-bottom: 5px;
+               font-size: 25px;
+           }
+        
+            .member-details{
+                margin-bottom: 5px;
+                font-size: 17px;
+            }
+        
+           .social-media a {
+               margin-right: 5px;
+               font-size: 25px;
+               color: #000;
+           }
+        
+           .social-media a:hover {
+               color: #D5877D;
+           }
+        
+        
+        @media (min-width : 801px) {
+            .contact>.container {
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                margin-bottom: 15vh;
+            }
+        
+            .contactOne,
+            .contactTwo {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                color: #222629;
+                background-color: #DBF4A7;
+                font-weight: bold;
+                padding: 1rem;
+            }
+        
+            .container .contactOne::before {
+                content: "";
+                position: relative;
+                left: 10%;
+                bottom: -10px;
+                height: 20px;
+                width: 20px;
+                background-color: #DBF4A7;
+                transform: translateX(-50%) rotate(45deg);
+                box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.15);
+            }
+        
+            .team-bg {
+                background-color: #f8f9fa;
+                overflow: hidden;
+            }
+        
+            .team .section-title {
+                padding-bottom: 40px;
+            }
+        
+            .team .section-title .main-team-subheading {
+                font-size: 14px;
+                font-weight: 500;
+                padding: 0;
+                line-height: 1px;
+                margin: 0 0 5px 0;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #aaaaaa;
+            }
+        
+            .team .section-title .main-team-subheading::after {
+                content: "";
+                width: 120px;
+                height: 1px;
+                display: inline-block;
+                background: #556270;
+                margin: 4px 10px;
+            }
+        
+            .team .main-team-heading {
+                margin: 0;
+                font-size: 36px;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #556270;
+            }
+        
+            .team .member {
+                position: relative;
+                box-shadow: 0px 2px 15px rgba(85, 98, 112, 0.08);
+                padding: 30px;
+                border-radius: 4px;
+                background: #fff;
+            }
+        
+            .team .member .pic {
+                overflow: hidden;
+                width: 140px;
+                border-radius: 4px;
+            }
+        
+            .team .member .pic img {
+                transition: ease-in-out 0.3s;
+            }
+        
+            .team .member:hover img {
+                transform: scale(1.1);
+            }
+        
+            .team .member .member-info {
+                padding-left: 30px;
+            }
+        
+            .team .member .member-heading {
+                font-weight: 700;
+                margin-bottom: 5px;
+                font-size: 20px;
+                color: #556270;
+                line-height: 1.2;
+            }
+        
+            .team .member span {
+                display: block;
+                font-size: 15px;
+                padding-bottom: 10px;
+                position: relative;
+                font-weight: 500;
+            }
+        
+            .team .member span::after {
+                content: '';
+                position: absolute;
+                display: block;
+                width: 50px;
+                height: 1px;
+                background: #dee2e6;
+                bottom: 0;
+                left: 0;
+            }
+        
+            .team .member .member-para {
+                margin: 10px 0 0 0;
+                font-size: 14px;
+            }
+        
+            .team .member .social {
+                margin-top: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+            }
+        
+            .team .member .social a {
+                transition: ease-in-out 0.3s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 4px;
+                width: 32px;
+                height: 32px;
+                background: #8795a4;
+            }
+        
+            .team .member .social a+a {
+                margin-left: 8px;
+            }
+        
+            .team .member .social a:hover {
+                background: #41A1FD;
+            }
+        
+            .team .member .social a .team-icon {
+                color: #fff;
+                font-size: 16px;
+                margin: 0 2px;
+            }
+        }
+        
+        @media(max-width : 800px) {
+            #contact {
+                position: relative;
+                margin-top: 15%;
+            }
+        
+            #contact {
+                height: 10vh;
+                width: 45vh;
+                background: white;
+                display: grid;
+                place-items: center;
+                font-size: 4vh;
+                font-weight: bold;
+            }
+        
+            .contact>.container {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+                margin-top: 5vh;
+            }
+        
+            .contactOne,
+            .contactTwo {
+                color: #222629;
+                background-color: #DBF4A7;
+                font-weight: bold;
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                margin-top: 1rem;
+                margin-bottom: 1rem;
+        
+            }
+        
+            .conatiner {
+                margin-bottom: 5%;
+            }
+        
+        
+        }
+        
+        
+        @media(max-width : 800px) {
+            #contact {
+                position: relative;
+                margin-top: 15%;
+            }
+        
+            #contact {
+                height: 10vh;
+                width: 45vh;
+                background: white;
+                display: grid;
+                place-items: center;
+                font-size: 4vh;
+                font-weight: bold;
+            }
+        
+            .contact>.container {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+                margin-top: 5vh;
+            }
+        
+            .contactOne,
+            .contactTwo {
+                color: #222629;
+                background-color: #DBF4A7;
+                font-weight: bold;
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                margin-top: 1rem;
+                margin-bottom: 1rem;
+        
+            }
+        
+            .conatiner {
+                margin-bottom: 5%;
+            }
+        
+        
+        }
+        .hide {
+            display: none;
+        }
+        .one:hover + .role {
+            display: none;
+        }
+    </style>
+  </head>
+  <body style="font-family: 'Poppins';">
+
+  {% comment %} <div class='flexcontainer'> {% endcomment %}
+    <div class="navbar">
+        <div class="logo">
+            <img src="{% static 'img/logo.png' %}" style="padding: 0.2rem; width: 7vw; height: auto;">
+        </div>
+    
+        <div class="nav__links">
+            <a href="#about" class="nav__link">About</a>
+            <a href="#mentor" class="nav__link">Mentor</a>
+            <a href="#faq" class="nav__link">FAQs</a>
+            <a href="#testimonials" class="nav__link">Testimonials</a>
+            <a href="#contact" class="nav__link">Contact</a>
+        </div>
+    </div>
+
+    <div class="pmp">
+        <h1>PLACEMENT</h1>
+        <h1>MENTORING</h1>
+        <h1>PROGRAM</h1>
+        {% comment %} <h2>Empowering journeys beyond Placements</h2> {% endcomment %}
+        <h2><i><strong>From Classroom to Boardroom</strong></i></h2>
+        <a href="/mentorReg">
+            <button id="sign-in" class="bttn" style="width: 15%; padding-left: 30px; padding-right: 30px; font-size:18px; margin-top: 5%;">REGISTER</button>
+        </a>
+    </div>
+
+
+            
+    {% comment %} <a class='register' href='step-one'>REGISTER</a> {% endcomment %}
+
+
+
+    {% comment %} About section {% endcomment %}
+    <div class="section5" id="about">
+        
+        <div class='headBox' >What is PMP?</div>
+        <div class='about-info'>The Placement Mentoring Program (PMP) conducted by the Student Alumni Relations Cell seeks to provide mentorship to final-year students in a variety of core and non-core sectors such as finance, analytics, consulting, IT/software, etc., to help them with their placement process. <strong> This year's program also includes mentorship for graduating students who wish to pursue higher education.</strong> The program accomplishes this through contributions from recently graduated batches who have gone through similar placement procedures/higher studies preparation and are thus familiar with the problems that may be encountered. The service connects mentors and mentees, allowing the latter to discuss tactics to use when looking for work in a specific profession. PMP kicks off the initial interaction between mentors and mentees, which they may continue at their own pace and according to their requirements, with intermediate follow-ups to address any hurdles that may occur.
+
+
+    </div>
+
+     <div class="hexagons-div my-3">
+        <div style="margin-right: 10%; margin-left: -5%"  class='hexagon-inner-div'>
+            <div class="hexagon" ><span id='num1'>15+</span></div>
+            <p class='departments'>Departments</p>
+        </div>
+        
+        <div style="margin-right: 10%;" class='hexagon-inner-div'>
+            <div class="hexagon"><span id='num3'>300+</span></div>
+            <p class='mentors'>Mentors</p>
+        </div>
+
+        <div style="margin-right: 10%;" class='hexagon-inner-div'>
+            <div class="hexagon" ><span id='num2'>700+</span></div>
+            <p class='mentees'>Mentees</p>
+        </div>
+            
+        </div> 
+    </div>
+
+    
+    <div class="section3" id='mentor' >
+       
+        <div class='headBox0'>ROLES OF A MENTOR</div>
+    <div class="row">
+      <div class="circle" onclick="toggleCenter(this)">
+       
+        <p><b>COUNSEL</b> <br></br>Help the mentee during the entire course of preparation, starting from resume reviewing to the final placement /grad school process. 
+            Pass on the valuable tips that helped you crack placements/ grad school, so that the mentee can pass it on to their juniors in the future.
+            
+        </p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="circle" onclick="toggleCenter(this)">
+        <p><b>COMMUNICATION</b> <br></br>Ensure regular communication with mentees in the stressful times of preparation.
+            Be responsive to their doubts/ queries/ messages. If you are busy, let the mentee know a suitable time to talk.
+            
+        </p>
+      </div>
+      <div class="circle" onclick="toggleCenter(this)">
+        <p> <b> EXPERIENCE</b> <br></br>If possible, provide them with resources to help them prepare well.
+            Help them to not commit the same mistakes you might have.
+            
+        </p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="circle" onclick="toggleCenter(this)">
+        
+        <p> <b>EVALUATION </b><br></br>Give them general fundae for preparing for their interviews, etc, and provide feedback on their performance.
+            Ensure regular feedback to our team as well.
+            </p>
+
+    </div>
+  </div>
+
+  <script>
+    
+  </script>
+
+        {% comment %} <div class="roleimage"><img src="../static/img/mentor4.png" style="width: 74vw; height: auto;"></div>
+                    
+            </div>
+
+        </div> {% endcomment %}
+    </div>
+
+<script src='{% static 'JavaScript/index.js' %}'></script>
+
+    {% comment %} section for FAQ {% endcomment %}
+    <div class=' faqs'>
+        <div id='faq' class='headBox1'>FAQs</div>
+        {% comment %} <div class="illustration1"><img src="../static/img/headboxbg.png" style="width: 290px; height: 290px;"></div> {% endcomment %}
+        <div class="faq-container">
+            <div class="faq ">
+                <h3 class="faq-title">
+                    Why should I become a mentor with PMP?
+                </h3>
+        
+                <p class="faq-text" style="font-size: 20px;">
+                    As an alumnus/alumna, this will be your first opportunity to aid the student community and future batches with your
+                    expertise and experience. As a PMP mentor, you will be able to actively contribute to the success of your juniors while
+                    also remaining linked to the institute.
+
+                </p>
+        
+                <button class="faq-toggle">
+                    <i class="material-icons" id="arrow" style="font-size:36px">expand_more</i>
+                    <i class="material-icons" id="clear">clear</i>
+                </button>
+            </div>
+        
+            <div class="faq">
+                <h3 class="faq-title">
+                    What is the further procedure after I register?
+
+                </h3>
+                <p class="faq-text" style="font-size: 20px;">
+                    Mentees will be assigned to you in your desired professional sector when the mentor and mentee registrations are
+                    completed. You will have the option of selecting the number of mentees you wish to mentor. The dialogue will then be
+                    initiated by your respective mentees, and you will be able to decide on a course of action together. There will be a few
+                    follow-ups to help you work through any issues.
+
+                </p>
+                <button class="faq-toggle">
+                    <i class="material-icons" id="arrow" style="font-size:36px">expand_more</i>
+                    <i class="material-icons" id="clear">clear</i>
+                </button>
+            </div>
+        
+            <div class="faq">
+                <h3 class="faq-title">
+                    How will my personal details be used?
+                </h3>
+                <p class="faq-text" style="font-size: 20px;">
+                    Names, roll numbers, and contact information will be kept private until the allocation procedure is completed. Your
+                    contact information will only be disclosed to the mentees who have been assigned to you. Only your job profile will be
+                    made public during mentee registration.
+
+                </p>
+                <button class="faq-toggle">
+                    <i class="material-icons" id="arrow" style="font-size:36px">expand_more</i>
+                    <i class="material-icons" id="clear">clear</i>
+                </button>
+            </div>
+
+            <div class="faq">
+                <h3 class="faq-title">
+                  What is Grad Mentoring? 
+                </h3>
+                <p class="faq-text" style="font-size: 20px;">
+                    Placement Mentoring Program not just focuses on one particular set of graduating students that prioritize placements and their current decision lies in considering going for placements, we also include a considerable chunk of institute students that have intentions in pursuing higher education in various core fields and newer fields like management. Therefore we also include higher education to serve the maximum number of students in the institute.
+
+
+                </p>
+                <button class="faq-toggle">
+                    <i class="material-icons" id="arrow" style="font-size:36px">expand_more</i>
+                    <i class="material-icons" id="clear">clear</i>
+                </button>
+            </div>
+    
+        
+            <div class="faq">
+                <h3 class="faq-title">
+                    How did this program benefit the mentee last year?
+                </h3>
+                <p class="faq-text" style="font-size: 20px;">
+                    According to reports, the mentees profited greatly from the programme last year. The mentoring they received from their
+                    mentors was beneficial throughout the placement process. They were able to benefit from their mentor's experiences, and
+                    all of the helpful hints and recommendations assisted them with cracking placements and the whole process.
+
+                </p>
+                <button class="faq-toggle">
+                    <i class="material-icons" id="arrow" style="font-size:36px">expand_more</i>
+                    <i class="material-icons" id="clear">clear</i>
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+    
+
+
+
+    <div class='headBox2' id="testimonials">TESTIMONIALS</div>
+<div class="testimonials" style="position: relative; top: 12px; margin-bottom: 150px; background-color: #D5877D;" id="testimonials">
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide-box">
+                {% comment %} <h2 class="slide-box-content" style="font-size: 40px; text-decoration: underline;">What the mentors have to say!</h2> {% endcomment %}
+                <!-- Testi One -->
+                <p class="comment">
+                    "One of the mentees was enthusiastic and curious throughout the tenure, and made good use of the opportunity. Other mentees also asked several doubts during the tenure. Both mentees respected me and my other commitments. I started with an introductory meeting and then guided my mentees through the resume-making process until the company test. I prepared my mentees for the company tests and helped them prepare for interviews, especially for some specific profiles. The interaction was based on their questions and led to further guidance."
+                </p>
+                <img src="{% static 'img/pushpendra.png' %}" />
+                <h3 class="name">Pushpendra Singh Jadoun</h3>
+                <h4 class="job">IITB ’23 B.Tech Civil</h4>
+            </div>
+            <div class="slide-box">
+                {% comment %} <h2 class="title">What the mentors have to say!</h2> {% endcomment %}
+                <!-- Testi Two -->
+                <p class="comment">
+                    "Being a Placement Mentor in the Placement Mentoring Program (PMP) has been a gratifying journey for me. For two years, I have had the privilege of witnessing the transformation of eager students into professionals. The program's ability to create a nurturing space for mentorship allowed me to share my experiences and provided a platform for meaningful connections. Kudos to the SARC team for successfully conducting this program every year. I encourage every student sitting in their placement year to take full advantage of this initiative."
+                </p>
+                <img src="{% static 'img/nilesh.png' %}" height="200px"/>
+                <h3 class="name">Nilesh Sonune</h3>
+                <h4 class="job">IITB ’21 Dual Degree Electrical</h4>
+            </div>
+            <div class="slide-box">
+                {% comment %} <h2 class="title">What the mentors have to say!</h2> {% endcomment %}
+                <!-- Testi Three -->
+                <p class="comment">
+                    "I let my mentees drive the conversation initially, focusing on resume and starting preparations for placement tests. I assisted them with their doubts and gave suggestions where needed. After that, I checked in a few times about their progress. There was no specific blueprint; it was mostly about assisting them in their problems and offering pep talks. One mentee called me on Day One after being shortlisted, asking for tips. We had a nice conversation, and a couple of days later, my mentee shared the good news of their selection. It was a rewarding moment."
+                </p>
+                <img src="{% static 'img/arpit.png' %}" />
+                <h3 class="name">Arpit Menaria</h3>
+                <h4 class="job">IITB ‘21 B.Tech CSE</h4>
+            </div>
+            <div class="slide-box">
+                {% comment %} <h2 class="title">What the mentors have to say!</h2> {% endcomment %}
+                <!-- Testi Four -->
+                <p class="comment">
+                    "During our first connection, I focused on getting to know my mentees and understanding their goals for the placement season. I shared my own college and placement journey to break the ice, pointed them to preparatory resources, and laid down a timeline. I tried to be constantly available for any doubts or queries they had, often pointing them to the right person in college for logistical queries. The placement season is very stressful, so I focused on keeping their spirits high by encouraging them and providing assurance whenever needed."
+                </p>
+                <img src="{% static 'img/shreyas.png' %}" />
+                <h3 class="name">Shreyas Chandgothia</h3>
+                <h4 class="job">IITB ‘23 B. Tech Engineering Physics + M.Tech. C-Minds</h4>
+            </div>
+            <div class="slide-box">
+                {% comment %} <h2 class="title">What the mentors have to say!</h2> {% endcomment %}
+                <!-- Testi Five -->
+                <p class="comment">
+                    "From the very first call, I focused on understanding what my mentees were aiming for and shared my own experiences to build a comfortable rapport. I pointed them to key resources, helped structure a prep plan, and stayed available for any doubts, big or small. More than just guidance, I tried to be a source of constant encouragement during the ups and downs. One of the most fulfilling moments was hearing back from a mentee who cracked their dream role it made all the effort worth it."
+                </p>
+                <img src="{% static 'img/nikhil.jpg' %}", height="200px" />
+                <h3 class="name">Nikhil Tiwari</h3>
+                <h4 class="job">IITB’24 B.Tech Mechanical</h4>
+            </div>
+            <div class="slide-box">
+                {% comment %} <h2 class="title">What the mentors have to say!</h2> {% endcomment %}
+                <!-- Testi Six -->
+                <p class="comment">
+                    "Being a part of the IITB placement mentoring programme was a truly fulfilling experience. I had the opportunity to guide students interested in higher studies abroad, helping them navigate university choices, research areas, and application strategies. Most interactions were flexible, happening over calls or messages based on their needs.It was incredibly rewarding to see their efforts pay off with admits from top global universities. I'm grateful for the chance to contribute and would be glad to support more students in their journeys ahead."
+                </p>
+                <img src="{% static 'img/ajay.JPG' %}", height="200px" />
+                <h3 class="name">Ajay Agrawal</h3>
+                <h4 class="job">IITB’20 Masters Construction Technology and Management</h4>
+            </div>
+        </div>
+        <a href="#!" class="control-slider btn-left">
+            <i class="material-icons" id="arrow" style="font-size:36px">chevron_left</i>
+        </a>
+        <a href="#!" class="control-slider btn-right">
+            <i class="material-icons" id="arrow" style="font-size:36px">chevron_right</i>
+        </a>
+    </div>
+</div>
+
+        {% comment %} section for contact {% endcomment %}
+        <div class='contact' id="contact" style="margin-top: -5vh;">
+        <div class='headBox' id='faq'>CONTACT US</div>
+        {% comment %} <div class="illustration3"><img src="../static/img/headboxbg.png" style="width: 290px; height: 290px; position: relative; top: 166px; left: -10px; z-index: -1;"></div> {% endcomment %}
+   
+    <div class="team-members">
+    <div class="member" style="margin: 3%; margin-left: 5%;">
+      <img src="{% static 'img/ganesh.png' %}" alt="Team Member 1" class="member-photo">
+      <h3 class="member-name">Ganesh Sonawane</h3>
+      <p class="member-details">SARC Core Team Member, Hostel and Department Affairs</p>
+      <p class="member-details">Contact Number: +91 9975454641</p>
+      <div class="social-media">
+        <a href="https://www.facebook.com/profile.php?id=100014091974952" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.linkedin.com/in/ganesh-sonawane-1b67a2289?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/ganesh.sonawane999/" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="member" style="margin: 3%; margin-left: 5%;">
+      <img src="{% static 'img/sharanya.jpg' %}" alt="Team Member 2" class="member-photo">
+      <h3 class="member-name">Sai Sharanya Kinnera</h3>
+      <p class="member-details">SARC Core Team Member, Hostel and Department Affairs</p>
+      <p class="member-details">Contact Number: +91 8309270649</p>
+      <div class="social-media">
+        <a href="https://www.facebook.com/profile.php?id=61560480367808" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.linkedin.com/in/kinnera-sai-sharanya-05b9b9292" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/sai_sharanya_06/" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  {% comment %} </div> {% endcomment %}
+   </div>
+   <footer class="text-center text-white" style="background-color:#624F48;">
+    <div class="container p-4">
+      <!-- Section: Social media -->
+      <section class="mb-4">
+        <!-- Facebook -->
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.facebook.com/SARC.IITB" role="button"
+          ><i class="fab fa-facebook-f"></i
+        ></a>
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.instagram.com/sarc_iitb/" role="button"
+        ><i class="fab fa-instagram"></i></a>
+  
+        <!-- Youtube -->
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.youtube.com/user/SARCIIT" role="button"
+          ><i style="margin-left:-1px;" class="fab fa-youtube"></i
+        ></a>
+  
+        <!-- Linkedin -->
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.linkedin.com/company/student-alumni-relations-cell/" role="button"
+          ><i class="fab fa-linkedin-in"></i
+        ></a>
+  
+      </section>
+      <!-- Section: Social media -->
+  
+    </div>
+    <!-- Copyright -->
+    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0); color:#d7e2e1;">
+      © 2025 Made with 💙 by
+      <span style="color:#d7e2e1;">SARC</span>
+    </div>
+    <!-- Copyright -->
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4" crossorigin="anonymous"></script>
+
+    <script>
+        const toggles = document.querySelectorAll('.faq-toggle');
+
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    toggle.parentNode.classList.toggle('active');
+                });
+            });
+            const sliderElm = document.querySelector(".slider-container .slider");
+                const btnLeft = document.querySelector(".slider-container .btn-left");
+                const btnRight = document.querySelector(".slider-container .btn-right");
+
+                const numberSliderBoxs = sliderElm.children.length;
+                let idxCurrentSlide = 0;
+
+                // Functions:
+                function moveSlider() {
+                    let leftMargin = (sliderElm.clientWidth / numberSliderBoxs) * idxCurrentSlide;
+                    sliderElm.style.marginLeft = -leftMargin + "px";
+                    console.log(sliderElm.clientWidth, leftMargin);
+                }
+                function moveLeft() {
+                    if (idxCurrentSlide === 0) idxCurrentSlide = numberSliderBoxs - 1;
+                    else idxCurrentSlide--;
+
+                    moveSlider();
+                }
+                function moveRight() {
+                    if (idxCurrentSlide === numberSliderBoxs - 1) idxCurrentSlide = 0;
+                    else idxCurrentSlide++;
+
+                    moveSlider();
+                }
+
+                // Event Listeners:
+                btnLeft.addEventListener("click", moveLeft);
+                btnRight.addEventListener("click", moveRight);
+                window.addEventListener("resize", moveSlider);
+    const sections = document.querySelectorAll(".section");
+
+    window.addEventListener("scroll", function (event) {
+        sections.forEach((section) => {
+            let top = window.scrollY + 250;
+            let offset = section.offsetTop;
+            let height = section.offsetHeight;
+            let id = section.getAttribute("id");
+
+            if (top >= offset && top < offset + height) {
+                document.querySelectorAll(".active").forEach((a) => {
+                    a.classList.remove("active");
+                });
+
+                document.querySelector("[href*=" + id + "]").classList.add("active");
+            }
+        });
+    });
+
+    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    
+  </body>
+</html>

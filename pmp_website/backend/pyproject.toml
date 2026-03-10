@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "beastpmp"
+version = "0.1.0"
+description = "this is pmp 2023"
+authors = ["akash-banger <akashbanger2@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+django = "^4.2.2"
+djangorestframework = "^3.14.0"
+django-cors-headers = "^4.0.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,1237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'StyleSheet/form.css' %}" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+  <link rel="icon" href="{% static 'img/base/favIcon.png' %}" sizes="16x16" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+    integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+  <title>SARC, IIT Bombay</title>
+  <script src="https://www.marcoguglie.it/Codepen/AnimatedHeaderBg/demo-1/js/EasePack.min.js"></script>
+  <script src="https://www.marcoguglie.it/Codepen/AnimatedHeaderBg/demo-1/js/rAF.js"></script>
+  <script src="https://www.marcoguglie.it/Codepen/AnimatedHeaderBg/demo-1/js/TweenLite.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+  <link rel="icon" href="{% static 'img/base/favIcon.png' %}" sizes="16x16" type="image/png">
+
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+    integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <link rel="icon" type="image/x-icon" href="../static/title3.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+  {% comment %}
+  <script src="https://use.fontawesome.com/4ecc3dbb0b.js" /> {% endcomment %}
+  <title>Register | SARC, IIT Bombay</title>
+  <style>
+
+    body {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 14px;
+      background: #cfba8a !important;
+  }
+  .clearfix:after {
+      content: "";
+      display: block;
+      clear: both;
+      visibility: hidden;
+      height: 0;
+  }
+  .form_wrapper {
+      background: #fff;
+      width: 800px;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 25px;
+      margin: 4% auto 4%;
+      position: relative;
+      /* z-index: -1; */
+      border-top: 10px solid #624F48;
+      -webkit-box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+      -moz-box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+      -webkit-transform-origin: 50% 0%;
+      transform-origin: 50% 0%;
+      -webkit-transform: scale3d(1, 1, 1);
+      transform: scale3d(1, 1, 1);
+      -webkit-transition: none;
+      transition: none;
+      -webkit-animation: expand 0.8s 0.6s ease-out forwards;
+      animation: expand 0.8s 0.6s ease-out forwards;
+      opacity: 0;
+  }
+  .form_wrapper h2 {
+      font-size: 1.5em;
+      line-height: 1.5em;
+      margin: 0;
+  }
+  .form_wrapper .title_container {
+      text-align: center;
+      padding-bottom: 15px;
+  }
+  .form_wrapper h3 {
+      font-size: 1.1em;
+      font-weight: normal;
+      line-height: 1.5em;
+      margin: 0;
+  }
+  .form_wrapper label {
+      font-size: 12px;
+  }
+  .form_wrapper .row {
+      margin: 10px -15px;
+  }
+  .form_wrapper .row > div {
+      padding: 0 15px;
+      box-sizing: border-box;
+  }
+  .form_wrapper .col_half {
+      width: 50%;
+      float: left;
+  }
+  
+  .form_wrapper .input_field {
+      position: relative;
+      margin-bottom: 20px;
+      -webkit-animation: bounce 0.6s ease-out;
+      animation: bounce 0.6s ease-out;
+  }
+  
+  .form_wrapper .input_field > span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #333;
+      height: 100%;
+      border-right: 1px solid #ccc;
+      text-align: center;
+      width: 30px;
+  }
+  .form_wrapper .input_field > span > i {
+      padding-top: 10px;
+  }
+  .form_wrapper .textarea_field > span > i {
+      padding-top: 10px;
+  }
+  .form_wrapper input[type="text"], .form_wrapper input[type="email"], .form_wrapper input[type="password"], .form_wrapper input[type="number"] {
+      width: 100%;
+      padding: 8px 10px 9px 10px;
+      height: 35px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      outline: none;
+      -webkit-transition: all 0.3s ease-in-out;
+      -moz-transition: all 0.3s ease-in-out;
+      -ms-transition: all 0.3s ease-in-out;
+      transition: all 0.3s ease-in-out;
+  }
+  .form_wrapper input[type="text"]:hover, .form_wrapper input[type="email"]:hover, .form_wrapper input[type="password"], .form_wrapper input[type="number"]:hover {
+      background: #fafafa;
+  }
+  .form_wrapper input[type="text"]:focus, .form_wrapper input[type="email"]:focus, .form_wrapper input[type="password"], .form_wrapper input[type="number"]:focus {
+      -webkit-box-shadow: 0 0 2px 1px rgba(255, 169, 0, 0.5);
+      -moz-box-shadow: 0 0 2px 1px rgba(255, 169, 0, 0.5);
+      box-shadow: 0 0 2px 1px rgba(255, 169, 0, 0.5);
+      border: 1px solid orange;
+      background: #fafafa;
+  }
+  .form_wrapper input[type="submit"] {
+      background: #624F48;
+      height: 35px;
+      line-height: 35px;
+      width: 100%;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1.1em;
+      margin-bottom: 10px;
+      -webkit-transition: all 0.3s ease-in-out;
+      -moz-transition: all 0.3s ease-in-out;
+      -ms-transition: all 0.3s ease-in-out;
+      transition: all 0.3s ease-in-out;
+  }
+  .form_wrapper input[type="submit"]:hover {
+    opacity: 0.8;
+  }
+  .form_wrapper input[type="submit"]:focus {
+      background: orange;
+  }
+  /* .form_wrapper input[type="checkbox"], .form_wrapper input[type="radio"] {
+      border: 0;
+      clip: rect(0 0 0 0);
+      height: 15px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      width: 15px;
+  } */
+  .form_container .row .col_half.last {
+      border-left: 1px solid #ccc;
+  }
+  .checkbox_option label {
+      margin-right: 1em;
+      position: relative;
+  }
+  .checkbox_option label:before {
+      content: "";
+      display: inline-block;
+      width: 1.3em;
+      height: 1.3em;
+      margin-right: 0.5em;
+      vertical-align: -2px;
+      border: 2px solid #ccc;
+      padding: 0.12em;
+      background-color: transparent;
+      background-clip: content-box;
+      transition: all 0.2s ease;
+  }
+  .checkbox_option label:after {
+      border-right: 2px solid #000;
+      border-top: 2px solid #000;
+      content: "";
+      height: 20px;
+      left: 2px;
+      position: absolute;
+      top: 7px;
+      transform: scaleX(-1) rotate(135deg);
+      transform-origin: left top;
+      width: 7px;
+      display: none;
+  }
+  .checkbox_option input:hover + label:before {
+      border-color: #000;
+  }
+  .checkbox_option input:checked + label:before {
+      border-color: #000;
+  }
+  .checkbox_option input:checked + label:after {
+      -moz-animation: check 0.8s ease 0s running;
+      -webkit-animation: check 0.8s ease 0s running;
+      animation: check 0.8s ease 0s running;
+      display: block;
+      width: 7px;
+      height: 20px;
+      border-color: #000;
+  }
+  .radio_option label {
+      margin-right: 1em;
+  }
+  .radio_option label:before {
+      content: "";
+      display: inline-block;
+      width: 0.5em;
+      height: 0.5em;
+      margin-right: 0.5em;
+      border-radius: 100%;
+      vertical-align: -3px;
+      border: 2px solid #ccc;
+      padding: 0.15em;
+      background-color: transparent;
+      background-clip: content-box;
+      transition: all 0.2s ease;
+  }
+  .radio_option input:hover + label:before {
+      border-color: #000;
+  }
+  .radio_option input:checked + label:before {
+      background-color: #000;
+      border-color: #000;
+  }
+  .select_option {
+      position: relative;
+      width: 100%;
+  }
+  .select_option select {
+      display: inline-block;
+      width: 100%;
+      height: 35px;
+      padding: 0px 15px;
+      cursor: pointer;
+      color: #7b7b7b;
+      border: 1px solid #ccc;
+      border-radius: 0;
+      background: #fff;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      transition: all 0.2s ease;
+  }
+  .select_option select::-ms-expand {
+      display: none;
+  }
+  .select_option select:hover, .select_option select:focus {
+      color: #000;
+      background: #fafafa;
+      border-color: #000;
+      outline: none;
+  }
+  .select_arrow {
+      position: absolute;
+      top: calc(50% - 4px);
+      right: 15px;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      border-width: 8px 5px 0 5px;
+      border-style: solid;
+      border-color: #7b7b7b transparent transparent transparent;
+  }
+  .select_option select:hover + .select_arrow, .select_option select:focus + .select_arrow {
+      border-top-color: #000;
+  }
+  .credit {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 15px;
+      color: orange;
+  }
+  .credit a {
+      color: orange;
+  }
+  @-webkit-keyframes check {
+      0% {
+          height: 0;
+          width: 0;
+     }
+      25% {
+          height: 0;
+          width: 7px;
+     }
+      50% {
+          height: 20px;
+          width: 7px;
+     }
+  }
+  @keyframes check {
+      0% {
+          height: 0;
+          width: 0;
+     }
+      25% {
+          height: 0;
+          width: 7px;
+     }
+      50% {
+          height: 20px;
+          width: 7px;
+     }
+  }
+  @-webkit-keyframes expand {
+      0% {
+          -webkit-transform: scale3d(1, 0, 1);
+          opacity: 0;
+     }
+      25% {
+          -webkit-transform: scale3d(1, 1.2, 1);
+     }
+      50% {
+          -webkit-transform: scale3d(1, 0.85, 1);
+     }
+      75% {
+          -webkit-transform: scale3d(1, 1.05, 1);
+     }
+      100% {
+          -webkit-transform: scale3d(1, 1, 1);
+          opacity: 1;
+     }
+  }
+  @keyframes expand {
+      0% {
+          -webkit-transform: scale3d(1, 0, 1);
+          transform: scale3d(1, 0, 1);
+          opacity: 0;
+     }
+      25% {
+          -webkit-transform: scale3d(1, 1.2, 1);
+          transform: scale3d(1, 1.2, 1);
+     }
+      50% {
+          -webkit-transform: scale3d(1, 0.85, 1);
+          transform: scale3d(1, 0.85, 1);
+     }
+      75% {
+          -webkit-transform: scale3d(1, 1.05, 1);
+          transform: scale3d(1, 1.05, 1);
+     }
+      100% {
+          -webkit-transform: scale3d(1, 1, 1);
+          transform: scale3d(1, 1, 1);
+          opacity: 1;
+     }
+  }
+  @-webkit-keyframes bounce {
+      0% {
+          -webkit-transform: translate3d(0, -25px, 0);
+          opacity: 0;
+     }
+      25% {
+          -webkit-transform: translate3d(0, 10px, 0);
+     }
+      50% {
+          -webkit-transform: translate3d(0, -6px, 0);
+     }
+      75% {
+          -webkit-transform: translate3d(0, 2px, 0);
+     }
+      100% {
+          -webkit-transform: translate3d(0, 0, 0);
+          opacity: 1;
+     }
+  }
+  @keyframes bounce {
+      0% {
+          -webkit-transform: translate3d(0, -25px, 0);
+          transform: translate3d(0, -25px, 0);
+          opacity: 0;
+     }
+      25% {
+          -webkit-transform: translate3d(0, 10px, 0);
+          transform: translate3d(0, 10px, 0);
+     }
+      50% {
+          -webkit-transform: translate3d(0, -6px, 0);
+          transform: translate3d(0, -6px, 0);
+     }
+      75% {
+          -webkit-transform: translate3d(0, 2px, 0);
+          transform: translate3d(0, 2px, 0);
+     }
+      100% {
+          -webkit-transform: translate3d(0, 0, 0);
+          transform: translate3d(0, 0, 0);
+          opacity: 1;
+     }
+  }
+  @media (max-width: 600px) {
+      .form_wrapper .col_half {
+          width: 100%;
+          float: none;
+     }
+      .bottom_row .col_half {
+          width: 50%;
+          float: left;
+     }
+      .form_container .row .col_half.last {
+          border-left: none;
+     }
+      .remember_me {
+          padding-bottom: 20px;
+     }
+  }
+  
+  /* body{
+    margin: 0;
+    padding: 0;
+    background-color: #0e6cc4;
+    overflow-x:hidden;
+    overflow-y:hidden;
+  } */
+  
+  /*waves****************************/
+  
+  
+  .box {
+    position: fixed;
+    top: 0;
+    transform: rotate(80deg);
+    left: 0;
+  }
+  
+  .wave {
+    position: fixed;
+    top: 0;
+    left: 0;
+    opacity: .4;
+    position: absolute;
+    top: 3%;
+    left: 10%;
+    background: #0af;
+    width: 1500px;
+    height: 1300px;
+    margin-left: -150px;
+    margin-top: -250px;
+    transform-origin: 50% 48%;
+    border-radius: 43%;
+    animation: drift 7000ms infinite linear;
+  }
+  
+  .wave.-three {
+    animation: drift 7500ms infinite linear;
+    position: fixed;
+    background-color: #77daff;
+  }
+  
+  .wave.-two {
+    animation: drift 3000ms infinite linear;
+    opacity: .1;
+    background: black;
+    position: fixed;
+  }
+  
+  .box:after {
+    content: '';
+    display: block;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 11;
+    transform: translate3d(0, 0, 0);
+  }
+  
+  @keyframes drift {
+    from { transform: rotate(0deg); }
+    from { transform: rotate(360deg); }
+  }
+  
+  /*LOADING SPACE*/
+  
+  .contain {
+    animation-delay: 4s;
+    z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-flow: row nowrap;
+    flex-flow: row nowrap;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+  
+    background: #389583;
+    /* background: -webkit-linear-gradient(#25a7d7, #2962FF);
+    background: linear-gradient(#25a7d7, #25a7d7); */
+  }
+  
+  .icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 5px;
+  }
+  
+  /*Animation*/
+  .icon:nth-child(2) img {-webkit-animation-delay: 0.2s;animation-delay: 0.2s}
+  .icon:nth-child(3) img {-webkit-animation-delay: 0.3s;animation-delay: 0.3s}
+  .icon:nth-child(4) img {-webkit-animation-delay: 0.4s;animation-delay: 0.4s}
+  
+  .icon img {
+    -webkit-animation: anim 2s ease infinite;
+    animation: anim 2s ease infinite;
+    -webkit-transform: scale(0,0) rotateZ(180deg);
+    transform: scale(0,0) rotateZ(180deg);
+  }
+  
+  @-webkit-keyframes anim{
+    0% {
+      -webkit-transform: scale(0,0) rotateZ(-90deg);
+      transform: scale(0,0) rotateZ(-90deg);opacity:0
+    }
+    30% {
+      -webkit-transform: scale(1,1) rotateZ(0deg);
+      transform: scale(1,1) rotateZ(0deg);opacity:1
+    }
+    50% {
+      -webkit-transform: scale(1,1) rotateZ(0deg);
+      transform: scale(1,1) rotateZ(0deg);opacity:1
+    }
+    80% {
+      -webkit-transform: scale(0,0) rotateZ(90deg);
+      transform: scale(0,0) rotateZ(90deg);opacity:0
+    }
+  }
+  
+  @keyframes anim{
+    0% {
+      -webkit-transform: scale(0,0) rotateZ(-90deg);
+      transform: scale(0,0) rotateZ(-90deg);opacity:0
+    }
+    30% {
+      -webkit-transform: scale(1,1) rotateZ(0deg);transform: scale(1,1) rotateZ(0deg);opacity:1
+    }
+    50% {
+      -webkit-transform: scale(1,1) rotateZ(0deg);
+      transform: scale(1,1) rotateZ(0deg);opacity:1
+    }
+    80% {
+      -webkit-transform: scale(0,0) rotateZ(90deg);
+      transform: scale(0,0) rotateZ(90deg);opacity:0
+    }
+  }
+  
+  .button:hover {
+      box-shadow: 2px gray;
+    }
+  
+    .form-check-label{
+      padding: 5px;
+      font-size: 14px;
+  }
+  
+  *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Lato', sans-serif;
+      /* font-family: 'Oswald', sans-serif; */
+    }
+    .wrapper{
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      /*background: linear-gradient(-135deg, #c850c0, #4158d0);*/
+      /* background: linear-gradient(375deg, #1cc7d0, #2ede98); */
+     /* background: linear-gradient(-45deg, #e3eefe 0%, #efddfb 100%);*/
+      /* clip-path: circle(25px at calc(0% + 45px) 45px); */
+      background: transparent;
+      clip-path: circle(25px at calc(100% - 45px) 45px);
+      transition: all 0.3s ease-in-out;
+      z-index:1;
+    }
+    #active:checked ~ .wrapper{
+      clip-path: circle(75%);
+      background-color: #cfba8a;
+    }
+  
+    .menu-btn{
+      position: absolute;
+      z-index: 2;
+      right: 20px;
+      /* left: 20px; */
+      top: 20px;
+      height: 50px;
+      width: 50px;
+      text-align: center;
+      line-height: 50px;
+      border-radius: 50%;
+      font-size: 20px;
+      color: #fff;
+      cursor: pointer;
+      /*background: linear-gradient(-135deg, #c850c0, #4158d0);*/
+      /* background: linear-gradient(375deg, #1cc7d0, #2ede98); */
+     /* background: linear-gradient(-45deg, #e3eefe 0%, #efddfb 100%); */
+      background: #624F48;
+      transition: all 0.3s ease-in-out;
+    }
+    #active:checked ~ .menu-btn{
+      color: #fff;
+    }
+    #active:checked ~ .menu-btn i:before{
+      content: "\f00d";
+    }
+    .wrapper ul{
+      width: 100%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      list-style: none;
+      text-align: center;
+    }
+    .wrapper li{
+      margin: 1% 0;
+    }
+    .wrapper ul li a{
+      color: none;
+      text-decoration: none;
+      font-size: 200%;
+      font-weight: 5%;
+      padding: 5px 10%;
+      color: #fff;
+      border-radius: 50px;
+      background: #000;
+      position: relative;
+      line-height: 50px;
+      transition: all 0.3s ease;
+    }
+    .wrapper ul li a:after{
+      position: absolute;
+      content: "";
+      background: #fff;
+       background: linear-gradient(#14ffe9, #ffeb3b, #ff00e0);
+      /*background: linear-gradient(375deg, #1cc7d0, #2ede98);*/
+      width: 104%;
+      height: 110%;
+      left: -2%;
+      top: -5%; /* if the font is 'Oswald'*/
+      border-radius: 50px;
+      transform: scaleY(0);
+      z-index: -1;
+      animation: rotate 1.5s linear infinite;
+      transition: transform 0.3s ease;
+    }
+    .wrapper ul li a:hover:after{
+      transform: scaleY(1);
+    }
+    .wrapper ul li a:hover{
+      color: #fff;
+    }
+    /* input[type="checkbox"]{
+      display: none;
+    } */
+    .content{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      text-align: center;
+      width: 100%;
+      color: #202020;
+    }
+    .content .title{
+      font-size: 40px;
+      font-weight: 700;
+    }
+    .content p{
+      font-size: 35px;
+      font-weight: 600;
+    }
+    
+    @keyframes rotate {
+      0%{
+        filter: hue-rotate(0deg);
+      }
+      100%{
+        filter: hue-rotate(360deg);
+      }
+    }
+    
+
+  :root {
+      --switches-bg-color: #624F48;
+      --switches-label-color: white ;
+      --switch-bg-color: white;
+      --switch-text-color: #624F48 ;
+  }
+  
+  
+  .switches-container {
+      width: 100%;
+      position: relative;
+      display: flex;
+      padding: 0;
+      position: relative;
+      background: var(--switches-bg-color);
+      line-height: 3rem;
+      border-radius: 3rem;
+      margin-bottom: 20px;
+  }
+  
+  .switches-container input {
+      visibility: hidden;
+      position: absolute;
+      top: 0;
+  }
+  
+  .switches-container label {
+      width: 50%;
+      padding: 0;
+      {% comment %} margin: 0; {% endcomment %}
+      font-size: 100%;
+      text-align: center;
+      cursor: pointer;
+      color: var(--switches-label-color);
+  }
+  
+  /* switch highlighters wrapper (sliding left / right) 
+      - need wrapper to enable the even margins around the highlight box
+  */
+  .switch-wrapper {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      padding: 0.15rem;
+      z-index: 3;
+      transition: transform .5s cubic-bezier(.77, 0, .175, 1);
+      /* transition: transform 1s; */
+  }
+  
+  /* switch box highlighter */
+  .switch {
+      border-radius: 3rem;
+      background: var(--switch-bg-color);
+      height: 100%;
+  }
+  
+  /* switch box labels
+      - default setup
+      - toggle afterwards based on radio:checked status 
+  */
+  .switch div {
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      display: block;
+      color: var(--switch-text-color) ;
+      transition: opacity .2s cubic-bezier(.77, 0, .175, 1) .125s;
+      will-change: opacity;
+      position: absolute;
+      top: 0;
+      left: 0;
+  }
+  
+  /* slide the switch box from right to left */
+  .switches-container input:nth-of-type(1):checked~.switch-wrapper {
+      transform: translateX(0%);
+  }
+  
+  /* slide the switch box from left to right */
+  .switches-container input:nth-of-type(2):checked~.switch-wrapper {
+      transform: translateX(100%);
+  }
+  
+  /* toggle the switch box labels - first checkbox:checked - show first switch div */
+  .switches-container input:nth-of-type(1):checked~.switch-wrapper .switch div:nth-of-type(1) {
+      opacity: 1;
+  }
+  
+  /* toggle the switch box labels - second checkbox:checked - show second switch div */
+  .switches-container input:nth-of-type(2):checked~.switch-wrapper .switch div:nth-of-type(2) {
+      opacity: 1;
+  }
+    .navbar-nav .nav-item .nav-link {
+      padding: 0.6em 1em!important;
+      font-size: 120%;
+      font-weight: bold;
+      color: rgb(17, 211, 17);
+      letter-spacing: 1px;
+      font-family: 'Gothic A1', sans-serif;
+  }
+  .btn-outline-light{
+    border-radius: 50%;
+    width : 40px;
+  }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</head>
+
+{% comment %} <body style="background-image:url('../static/fire.png')"> {% endcomment %}
+<body>
+  <input style="display: none;" type="checkbox" id="active">
+    <label for="active" class="menu-btn"><i class="fas fa-bars"></i></label>
+    <div class="wrapper">
+      <ul>
+<li><a href="/">Home</a></li>
+<li><a href="/mentorReg">Register</a></li>
+{% comment %} <li><a href="http://team23.sarc-iitb.org">Team</a></li> {% endcomment %}
+</ul>
+</div>
+
+
+    <div class="form_wrapper">
+      <div class="form_container">
+        <br>
+        <div class="title_container">
+          <h2>Apply as a Mentor for Placement Mentoring Program</h2>
+        </div>
+        <div class="row clearfix">
+          <div class="">
+            <form method="POST" action="mentorReg"> {% csrf_token %}
+              <div class="input_field">
+                <input type="text" name="fullname" placeholder="Full Name" required />
+              </div>
+              <div class="input_field"> 
+                <input type="email" name="email" placeholder="Email" required />
+              </div>
+              <div class="input_field"> 
+                <input type="text" name="rollno" placeholder="IITB Roll No" required />
+              </div>
+              <select name="department" id="department" style="width: 100%; padding: 6px; border: 1px solid #ccc;" onchange="showOtherDepartment(this);" required>
+                <option value="" select-disabled="true"> --Branch-- </option>
+              {% for key, value in options.BRANCH_CHOICES %}
+                <option value={{key}}>{{value}}</option>
+              {% endfor %}
+              </select>
+
+          <div class="input_field">
+            <input id="other_department" type="text" style="width: 100%; padding: 6px; border: 1px solid #ccc; display: none;" name="other_department" placeholder="In case you have chosen other in department"/>
+          </div>
+
+              {% comment %} <div class='input_field'> Degree* </div> {% endcomment %}
+              <select onchange="showOtherDegree(this);" name="degree" style="width: 100%; padding: 6px; border: 1px solid #ccc;" required>
+                <option value="" select-disabled="true"> --Degree-- </option>
+                {% for key, value in options.DEGREE_CHOICES %}
+                <option value={{key}}>{{value}}</option>
+              {% endfor %}
+              </select>
+              <div class="input_field">
+                <input type="text" id="degree_other" style="width: 100%; padding: 6px; border: 1px solid #ccc; display: none;" name="degree_other" placeholder="In case you have chosen other in degree"/>
+              </div>
+              <div class="input_field"> 
+                <input type="text" name="contact" placeholder="Contact Number" required />
+              </div>
+              <div class="input_field">
+                <input type="text" name="graduation_year" placeholder="Year of Graduation" required />
+              </div>
+
+
+              {% comment %} <select class="input_field" name="placementOrGrad" onchange="togglePlacementGrad(this);" style="width: 100%; padding: 6px; border: 1px solid #ccc;">
+                {% for key, value in options.OPTIONS %}
+                <option select-disabled="true">{{value}}</option>
+                {% endfor %}
+              </select> {% endcomment %}
+
+                <div class="switches-container">
+                  <input type="radio" id="placement" name="placementOrGrad" value="placement" checked="checked" />
+                  <input type="radio" id="grad" name="placementOrGrad" value="gradmentoring" />
+                  <label for="placement">Placement</label>
+                  <label for="grad">Grad Mentoring</label>
+                  <div class="switch-wrapper">
+                    <div class="switch">
+                      <div>Placement</div>
+                      <div>Grad Mentoring</div>
+                    </div>
+                  </div>
+                </div>
+
+
+              <div id="placementDiv" style="display: block;">
+
+                <div class="input_field"> 
+                  <input type="text" name="designation" placeholder="Designation"  />
+                </div> 
+                <div class="input_field">
+                  <input type="text" name="company_name" placeholder="Company/Organization Name"  />
+                </div> 
+                <div class="input_field"> 
+                  <input type="text" name="placementExperience" placeholder="Past Experience (Job/Internship/Project/POR)"/>
+                </div> 
+
+
+
+                <div class='form-label'>Fields in which you are willing to provide mentorship (Enter preferences)</div>
+                <div>
+                  <select onchange="checkCoreSelect(this)" class="input_field pref" name="placementPref1" style="width: 100%; padding: 6px; border: 1px solid #ccc;">
+                    <option value="" select-disabled="true"> --Preference 1-- </option>
+                  {% for key, value in options.PLACEMENT_FIELDS %}
+                    <option value={{key}}>{{value}}</option>
+                  {% endfor %}
+                  </select>
+                  <select onchange="checkCoreSelect(this)" class="input_field pref" name="placementPref2" style="width: 100%; padding: 6px; border: 1px solid #ccc;">
+                    <option value="" select-disabled="true"> --Preference 2-- </option>
+                      {% for key, value in options.PLACEMENT_FIELDS %}
+                      <option value={{key}}>{{value}}</option>
+                      {% endfor %}
+                  </select>
+                  <select onchange="checkCoreSelect(this)" class="input_field pref" name="placementPref3" style="width: 100%; padding: 6px; border: 1px solid #ccc;">
+                    <option value="" select-disabled="true"> --Preference 3-- </option>
+                    {% for key, value in options.PLACEMENT_FIELDS %}
+                      <option value={{key}}>{{value}}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+
+              <div id="gradMentoring" style="display: none;">
+                <div class="input_field"> 
+                  <input type="text" name="university_name" placeholder="University Name" />
+                </div>
+                <div class="input_field"> 
+                  <input type="text" name="gradExperience" placeholder="Past Experience" />
+                </div> 
+                <div class='form-label'>Fields in which you are willing to provide mentorship (Enter preferences)</div>
+              <div>
+
+
+              <select onchange="checkCoreSelect(this)" class="input_field pref" name="gradPref1" style="width: 100%; padding: 6px; border: 1px solid #ccc;">
+                <option value="" select-disabled="true"> --Preference 1-- </option>
+                {% for key, value in options.HIGHERSTUDIES_FIELDS %}
+                <option value={{key}}>{{value}}</option>
+              {% endfor %}
+              </select>
+              <select onchange="checkCoreSelect(this)" class="input_field pref" name="gradPref2" style="width: 100%; padding: 6px; border: 1px solid #ccc;">
+                <option value="" select-disabled="true"> --Preference 2-- </option>
+                {% for key, value in options.HIGHERSTUDIES_FIELDS %}
+                <option value={{key}}>{{value}}</option>
+              {% endfor %}
+              </select>
+              </div>
+            </div>
+
+
+              {% comment %} <div class='form-label'>Only for those who wish to provide mentorship in <b>Core</b></div> {% endcomment %}
+                <select id="core" class="input_field" name="core" style="width: 100%; padding: 6px; border: 1px solid #ccc; display: none;" onchange="showSubdivisionOptions(this, {{options.BRANCH_SUBDIVISION_CHOICES}});">
+                  <option value="" select-disabled="true">--Core--</option>
+                  {% for key, value in options.BRANCH_CHOICES %}
+                <option value={{key}}>{{value}}</option>
+              {% endfor %}
+                </select>
+                
+                <select class="input_field" name="subdivisions" id="subdivisions" style="width: 100%; padding: 6px; border: 1px solid #ccc; display: none;">
+                  <option value="" select-disabled="true"></option>
+                </select>
+            
+                
+                <div id="other_mentorship" class="input_field" style="display: none;">
+                    <input type="text" class="form-control"  name="other_mentorship" placeholder='Others (Please Specify)'>
+                </div>
+
+                </div>             
+                <div class="input_field">
+                <input type="text" class="form-control" id="no_of_mentees" name="no_of_mentees" required placeholder="Preferred number of mentees">
+              </div>
+              <div class="input_field">
+                <input type="text" class="form-control" id="referral" name="referral" placeholder="Any other batchmate who you would like to refer (Their name and contact number) ">
+              </div>
+                <textarea style="width:100%; padding: 5px; border: 1px solid #ccc;" name="suggestion" placeholder="Suggestions (We love to hear from you).. Were You a Mentee Last Year? Share your experiences :)"></textarea>
+                <div class="mb-3">
+                  <ul>
+                    <li>I will support the mentee to the best of my abilities.</li>
+                    <li>I will be responsive to the mentee's doubts and queries.</li>
+                    <li>I will provide adequate feedback to SARC (through feedback forms).</li>
+                  </ul>
+                  <input class="form-check-input" type="checkbox" name="Iagree" id="Iagree" required>
+                  <label class="form-check-label" for="Iagree">
+                  By registering, I agree to the above terms and conditions
+                  </label>
+                </div>
+              <input class="button" type="submit" value="Register"/>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center text-white" style="background-color:#624F48;">
+    <div class="container p-4">
+      <!-- Section: Social media -->
+      <section class="mb-4">
+        <!-- Facebook -->
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.facebook.com/SARC.IITB" role="button"
+          ><i class="fab fa-facebook-f"></i
+        ></a>
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.instagram.com/sarc_iitb/" role="button"
+        ><i class="fab fa-instagram"></i></a>
+  
+        <!-- Youtube -->
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.youtube.com/user/SARCIIT" role="button"
+          ><i style="margin-left:-1px;" class="fab fa-youtube"></i
+        ></a>
+  
+        <!-- Linkedin -->
+        <a class="btn btn-outline-light btn-floating m-1" href="https://www.linkedin.com/company/student-alumni-relations-cell/" role="button"
+          ><i class="fab fa-linkedin-in"></i
+        ></a>
+  
+      </section>
+      <!-- Section: Social media -->
+  
+    </div>
+    <!-- Copyright -->
+    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0); color:#d7e2e1;">
+      © 2025 Made with 💙 by
+      <span style="color:#d7e2e1;">SARC</span>
+    </div>
+    <!-- Copyright -->
+  </footer>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous">
+    </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous">
+  </script>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script type="text/javascript" src="{% static 'home.js' %}"></script>
+
+  <script>
+    $(document).ready(function () {
+      $('.dropdown-toggle').dropdown();
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous">
+  </script>
+  <script src="https://use.fontawesome.com/4ecc3dbb0b.js" />
+  <script src="https://codepen.io/shshaw/pen/QmZYMG.js"></script>
+  <script src="{% static 'form.js' %}"></script>
+  <script>
+    $(document).ready(function () {
+      $('.dropdown-toggle').dropdown();
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4" crossorigin="anonymous">
+  </script>
+  <script>
+   
+    $(document).ready(function () {
+      $('.checkvalue').click(function () {
+        var txt = '';
+        $('.checkvalue:checked').each(function () {
+          txt += $(this).val() + ','
+        });
+        $('#profiles').val(txt);
+      });
+    });
+
+    function registerationDone() {
+      Swal.fire(
+  'Registeration Successfull',
+  'Thank You for registering',
+  'success'
+)
+    }
+
+
+    $(document).ready(function () {
+
+      var placementDiv = document.getElementById('placementDiv');
+      var gradDiv = document.getElementById('gradMentoring');
+
+      $('input[name="placementOrGrad"]').change(function() {
+
+        console.log($(this).val());
+        if ($(this).val() === 'placement') {
+          console.log("coming in placement")
+          placementDiv.style.display = 'block';
+          gradDiv.style.display = 'none';
+        } else {
+          placementDiv.style.display = 'none';
+          gradDiv.style.display = 'block';
+        }
+      });
+    });
+
+
+  </script>
+<script type="text/javascript">
+
+  function checkCoreSelect(that){
+
+    var allDivs = document.getElementsByClassName('pref')
+
+    var core = document.getElementById("core")
+    
+    if(that.value == "core"){
+      core.style.display = "block";
+    }
+    
+    else{
+      var test = false;
+      for(var i=0; i<allDivs.length; i++){
+        if(allDivs[i].value === 'core'){
+          test = true;
+          break;
+        }
+      }
+      if(!test){
+        core.style.display = "none";
+      }
+    }
+  }
+
+  function showOtherDepartment(that){
+    if(that.value === 'other'){
+      var check = document.getElementById("other_department")
+      check.style.display = "block";
+    }else{
+      document.getElementById("other_department").style.display = "none";
+    }
+  }
+
+  function showOtherDegree(that){
+    if(that.value === 'other_degree'){
+      var check = document.getElementById("degree_other")
+      check.style.display = "block";
+    }else{
+      document.getElementById("degree_other").style.display = "none";
+    }
+  }
+
+
+  function showSubdivisionOptions(that, branchSubdivisionChoices) {
+
+    var subdivisionSelect = document.getElementById("subdivisions");
+    var selectedBranch = that.value;
+    var options = branchSubdivisionChoices[selectedBranch];
+    subdivisionSelect.innerHTML = ''; // Clear previous options
+    if (options) {
+      if(options.length == 1){
+        if(that.value.toString() === "other"){
+          document.getElementById("other_mentorship").style.display = "block";
+          subdivisionSelect.style.display = "none";
+          return;
+        }else{
+          var option = document.createElement("option");
+          option.text = options[0];
+          subdivisionSelect.appendChild(option);
+        }
+      }else{
+        document.getElementById("other_mentorship").style.display = "none";
+        var option = document.createElement("option");
+        option.setAttribute('select-disabled', 'true');
+        option.text = "--" + options[0] + "--";
+        subdivisionSelect.appendChild(option);
+      }
+      for (var i = 1; i < options.length; i++) {
+        var option = document.createElement("option");
+        option.text = options[i];
+        subdivisionSelect.appendChild(option);
+      }
+      if(options.length != 1){
+        subdivisionSelect.style.display = "block";
+      }
+    } else {
+      subdivisionSelect.style.display = "none";
+    }
+
+    document.getElementById("other_mentorship").style.display = "none";
+
+  }
+
+
+
+   
+</script>
+  </body>
+
+</html>
